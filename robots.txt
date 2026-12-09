@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sporklogic.com/sitemap.xml

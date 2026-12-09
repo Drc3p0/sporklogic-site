@@ -1,0 +1,342 @@
+{
+ "logo": {
+  "key": "logo",
+  "src": "2025/08/cropped-SporklogicLogoDark.png",
+  "w": 3816,
+  "h": 3817,
+  "full": "img/logo-full.png",
+  "thumb": "img/logo-thumb.png"
+ },
+ "favicon": {
+  "key": "favicon",
+  "src": "2025/08/cropped-SporklogicLogoDark-1.png",
+  "w": 512,
+  "h": 512,
+  "full": "img/favicon-full.png",
+  "thumb": "img/favicon-thumb.png"
+ },
+ "home-kid-listening": {
+  "key": "home-kid-listening",
+  "src": "2024/10/kidwithEMFlistening-edited-1.jpg",
+  "w": 1239,
+  "h": 1239,
+  "full": "img/home-kid-listening-full.jpg",
+  "thumb": "img/home-kid-listening-thumb.jpg"
+ },
+ "home-workshop": {
+  "key": "home-workshop",
+  "src": "2024/10/electronics-building-workshop.jpeg",
+  "w": 1024,
+  "h": 768,
+  "full": "img/home-workshop-full.jpg",
+  "thumb": "img/home-workshop-thumb.jpg"
+ },
+ "home-workshop-alt": {
+  "key": "home-workshop-alt",
+  "src": "2023/09/electronics-building-workshop.jpeg",
+  "w": 1024,
+  "h": 768,
+  "full": "img/home-workshop-alt-full.jpg",
+  "thumb": "img/home-workshop-alt-thumb.jpg"
+ },
+ "home-mf24": {
+  "key": "home-mf24",
+  "src": "2025/11/MF24WS.png",
+  "w": 1102,
+  "h": 731,
+  "full": "img/home-mf24-full.jpg",
+  "thumb": "img/home-mf24-thumb.jpg"
+ },
+ "home-img8067": {
+  "key": "home-img8067",
+  "src": "2025/11/IMG_8067.png",
+  "w": 4032,
+  "h": 3024,
+  "full": "img/home-img8067-full.jpg",
+  "thumb": "img/home-img8067-thumb.jpg"
+ },
+ "home-pxl": {
+  "key": "home-pxl",
+  "src": "2025/11/PXL_20250621_002413919-1.png",
+  "w": 3024,
+  "h": 4032,
+  "full": "img/home-pxl-full.jpg",
+  "thumb": "img/home-pxl-thumb.jpg"
+ },
+ "home-synth-workshop": {
+  "key": "home-synth-workshop",
+  "src": "2023/09/electronics-synth-building-workshop.jpeg",
+  "w": 1024,
+  "h": 768,
+  "full": "img/home-synth-workshop-full.jpg",
+  "thumb": "img/home-synth-workshop-thumb.jpg"
+ },
+ "badge-in-hand": {
+  "key": "badge-in-hand",
+  "src": "2024/04/emfbadgeinhand.jpg",
+  "w": 1436,
+  "h": 1914,
+  "full": "img/badge-in-hand-full.jpg",
+  "thumb": "img/badge-in-hand-thumb.jpg"
+ },
+ "badge-kid": {
+  "key": "badge-kid",
+  "src": "2024/10/kidwithEMFlistening.jpg",
+  "w": 1536,
+  "h": 2048,
+  "full": "img/badge-kid-full.jpg",
+  "thumb": "img/badge-kid-thumb.jpg"
+ },
+ "badge-robot": {
+  "key": "badge-robot",
+  "src": "2024/10/emflisteningtorobot.jpg",
+  "w": 1976,
+  "h": 1246,
+  "full": "img/badge-robot-full.jpg",
+  "thumb": "img/badge-robot-thumb.jpg"
+ },
+ "badge-open-sign": {
+  "key": "badge-open-sign",
+  "src": "2024/10/emfopensignlisten.jpg",
+  "w": 1476,
+  "h": 1046,
+  "full": "img/badge-open-sign-full.jpg",
+  "thumb": "img/badge-open-sign-thumb.jpg"
+ },
+ "badge-field": {
+  "key": "badge-field",
+  "src": "2024/10/emfheldinfield.jpg",
+  "w": 1858,
+  "h": 1232,
+  "full": "img/badge-field-full.jpg",
+  "thumb": "img/badge-field-thumb.jpg"
+ },
+ "badge-meter": {
+  "key": "badge-meter",
+  "src": "2024/10/emfmeterlisten.jpg",
+  "w": 2116,
+  "h": 1306,
+  "full": "img/badge-meter-full.jpg",
+  "thumb": "img/badge-meter-thumb.jpg"
+ },
+ "badge-scooter": {
+  "key": "badge-scooter",
+  "src": "2024/10/emfscooterlisten.jpg",
+  "w": 2418,
+  "h": 1402,
+  "full": "img/badge-scooter-full.jpg",
+  "thumb": "img/badge-scooter-thumb.jpg"
+ },
+ "badge-illuminated": {
+  "key": "badge-illuminated",
+  "src": "2024/10/emfbadgeilluminatedback1.jpg",
+  "w": 1318,
+  "h": 1757,
+  "full": "img/badge-illuminated-full.jpg",
+  "thumb": "img/badge-illuminated-thumb.jpg"
+ },
+ "badge-packaging": {
+  "key": "badge-packaging",
+  "src": "2024/10/emfbadgewithpackaging.jpg",
+  "w": 1536,
+  "h": 1152,
+  "full": "img/badge-packaging-full.jpg",
+  "thumb": "img/badge-packaging-thumb.jpg"
+ },
+ "badge-toorcamp": {
+  "key": "badge-toorcamp",
+  "src": "2024/10/ToorcampEMFworkshop.jpeg",
+  "w": 2040,
+  "h": 1229,
+  "full": "img/badge-toorcamp-full.jpg",
+  "thumb": "img/badge-toorcamp-thumb.jpg"
+ },
+ "badge-floral": {
+  "key": "badge-floral",
+  "src": "2024/10/floralEMF.jpg",
+  "w": 1920,
+  "h": 2560,
+  "full": "img/badge-floral-full.jpg",
+  "thumb": "img/badge-floral-thumb.jpg"
+ },
+ "guide-solder-infographic": {
+  "key": "guide-solder-infographic",
+  "src": "2025/11/image1.jpg",
+  "w": 1088,
+  "h": 638,
+  "full": "img/guide-solder-infographic-full.jpg",
+  "thumb": "img/guide-solder-infographic-thumb.jpg"
+ },
+ "guide-assembly-photo": {
+  "key": "guide-assembly-photo",
+  "src": "2025/11/image2.png",
+  "w": 1124,
+  "h": 1999,
+  "full": "img/guide-assembly-photo-full.jpg",
+  "thumb": "img/guide-assembly-photo-thumb.jpg"
+ },
+ "ws-dadalab-talk": {
+  "key": "ws-dadalab-talk",
+  "src": "2024/10/dadalabEMFtalk.jpg",
+  "w": 1296,
+  "h": 972,
+  "full": "img/ws-dadalab-talk-full.jpg",
+  "thumb": "img/ws-dadalab-talk-thumb.jpg"
+ },
+ "ws-ccc23": {
+  "key": "ws-ccc23",
+  "src": "2024/10/soldering-at-CCC23-scaled-1.jpg",
+  "w": 1928,
+  "h": 2560,
+  "full": "img/ws-ccc23-full.jpg",
+  "thumb": "img/ws-ccc23-thumb.jpg"
+ },
+ "ws-signal-2022": {
+  "key": "ws-signal-2022",
+  "src": "2024/10/signal-2022-07-20-17-38-53-745-3.jpg",
+  "w": 1536,
+  "h": 1139,
+  "full": "img/ws-signal-2022-full.jpg",
+  "thumb": "img/ws-signal-2022-thumb.jpg"
+ },
+ "ws-toorcamp": {
+  "key": "ws-toorcamp",
+  "src": "2024/10/ToorcampEMFworkshop.jpeg",
+  "w": 2040,
+  "h": 1229,
+  "full": "img/ws-toorcamp-full.jpg",
+  "thumb": "img/ws-toorcamp-thumb.jpg"
+ },
+ "ws-dadalab": {
+  "key": "ws-dadalab",
+  "src": "2024/08/dadalabEMFworkshop.jpg",
+  "w": 1296,
+  "h": 972,
+  "full": "img/ws-dadalab-full.jpg",
+  "thumb": "img/ws-dadalab-thumb.jpg"
+ },
+ "ws-soldering-synth": {
+  "key": "ws-soldering-synth",
+  "src": "2024/10/soldering-synth-building-workshop-e1728101099692.jpeg",
+  "w": 986,
+  "h": 745,
+  "full": "img/ws-soldering-synth-full.jpg",
+  "thumb": "img/ws-soldering-synth-thumb.jpg"
+ },
+ "ws-electronics-synth": {
+  "key": "ws-electronics-synth",
+  "src": "2024/10/electronics-synth-building-workshop.jpeg",
+  "w": 1024,
+  "h": 768,
+  "full": "img/ws-electronics-synth-full.jpg",
+  "thumb": "img/ws-electronics-synth-thumb.jpg"
+ },
+ "ws-experimental-synth": {
+  "key": "ws-experimental-synth",
+  "src": "2024/10/experimental-synth-building-workshop.jpeg",
+  "w": 1024,
+  "h": 768,
+  "full": "img/ws-experimental-synth-full.jpg",
+  "thumb": "img/ws-experimental-synth-thumb.jpg"
+ },
+ "ws-circuit-synth": {
+  "key": "ws-circuit-synth",
+  "src": "2024/10/circuit-synth-building-workshop.jpg",
+  "w": 1024,
+  "h": 506,
+  "full": "img/ws-circuit-synth-full.jpg",
+  "thumb": "img/ws-circuit-synth-thumb.jpg"
+ },
+ "ws-electronics-building": {
+  "key": "ws-electronics-building",
+  "src": "2024/10/electronics-building-workshop.jpeg",
+  "w": 1024,
+  "h": 768,
+  "full": "img/ws-electronics-building-full.jpg",
+  "thumb": "img/ws-electronics-building-thumb.jpg"
+ },
+ "ws-mf24": {
+  "key": "ws-mf24",
+  "src": "2025/11/MF24WS.png",
+  "w": 1102,
+  "h": 731,
+  "full": "img/ws-mf24-full.jpg",
+  "thumb": "img/ws-mf24-thumb.jpg"
+ },
+ "ws-pxl": {
+  "key": "ws-pxl",
+  "src": "2025/11/PXL_20250621_002413919-1.png",
+  "w": 3024,
+  "h": 4032,
+  "full": "img/ws-pxl-full.jpg",
+  "thumb": "img/ws-pxl-thumb.jpg"
+ },
+ "ws-img8067": {
+  "key": "ws-img8067",
+  "src": "2025/11/IMG_8067.png",
+  "w": 4032,
+  "h": 3024,
+  "full": "img/ws-img8067-full.jpg",
+  "thumb": "img/ws-img8067-thumb.jpg"
+ },
+ "ws-2023-electronics-building": {
+  "key": "ws-2023-electronics-building",
+  "src": "2023/09/electronics-building-workshop.jpeg",
+  "w": 1024,
+  "h": 768,
+  "full": "img/ws-2023-electronics-building-full.jpg",
+  "thumb": "img/ws-2023-electronics-building-thumb.jpg"
+ },
+ "ws-2023-synth": {
+  "key": "ws-2023-synth",
+  "src": "2023/09/electronics-synth-building-workshop.jpeg",
+  "w": 1024,
+  "h": 768,
+  "full": "img/ws-2023-synth-full.jpg",
+  "thumb": "img/ws-2023-synth-thumb.jpg"
+ },
+ "ws-2023-experimental": {
+  "key": "ws-2023-experimental",
+  "src": "2023/09/experimental-synth-building-workshop.jpeg",
+  "w": 1024,
+  "h": 768,
+  "full": "img/ws-2023-experimental-full.jpg",
+  "thumb": "img/ws-2023-experimental-thumb.jpg"
+ },
+ "ws-2023-circuit": {
+  "key": "ws-2023-circuit",
+  "src": "2023/09/circuit-synth-building-workshop.jpg",
+  "w": 1024,
+  "h": 506,
+  "full": "img/ws-2023-circuit-full.jpg",
+  "thumb": "img/ws-2023-circuit-thumb.jpg"
+ },
+ "about-darcy-talk": {
+  "key": "about-darcy-talk",
+  "src": "2024/10/dadalabEMFtalk.jpg",
+  "w": 1296,
+  "h": 972,
+  "full": "img/about-darcy-talk-full.jpg",
+  "thumb": "img/about-darcy-talk-thumb.jpg"
+ },
+ "about-darcy-2023": {
+  "key": "about-darcy-2023",
+  "src": "2023/09/tech-art-darcy-neal-electronics.jpeg",
+  "w": 768,
+  "h": 1024,
+  "full": "img/about-darcy-2023-full.jpg",
+  "thumb": "img/about-darcy-2023-thumb.jpg"
+ },
+ "contact-profile": {
+  "key": "contact-profile",
+  "src": "2025/11/DRCprofile.png",
+  "w": 1100,
+  "h": 1100,
+  "full": "img/contact-profile-full.jpg",
+  "thumb": "img/contact-profile-thumb.jpg"
+ },
+ "solder-comic": {
+  "key": "solder-comic",
+  "file": "files/FullSolderComic_EN.pdf"
+ }
+}

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequency monitor | SporkLogic</title>
+<meta name="description" content="Live frequency monitor for the EMF Explorer badge. Runs in your browser; nothing is recorded.">
+<meta property="og:title" content="Frequency monitor | SporkLogic">
+<meta property="og:description" content="Live frequency monitor for the EMF Explorer badge. Runs in your browser; nothing is recorded.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sporklogic.com/img/badge-in-hand-full.jpg">
+<link rel="icon" href="../../img/favicon-thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+
+</head>
+<body class="">
+<header class="site-header">
+  <a class="brand" href="../../" aria-label="SporkLogic home"><img src="../../img/logo-thumb.png" alt="" width="44" height="44"><span class="brand-text">SporkLogic</span></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr">Menu</span></button>
+  <nav id="site-nav" class="site-nav"><ul><li><a href="../../emf-explorer/" aria-current=page>EMF Explorer</a></li><li><a href="../../workshops/">Workshops</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li><li class="buy"><a href="https://www.makershed.com/products/emf" target="_blank" rel="noopener">Buy the badge</a></li></ul></nav>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap narrow">
+    <h1>Frequency monitor</h1>
+    <p class="lede">Plug your EMF Explorer into your computer and see what frequencies it is hearing. Connect the badge's headphone jack to a microphone input (a 3.5 mm TRS to USB-C mic cable works), allow microphone access, and start exploring. Nothing is recorded or sent anywhere; the audio is only analyzed in your browser.</p>
+  </div>
+</section>
+<section class="monitor-app">
+  <div id="display">
+    <canvas id="c"></canvas>
+    <div id="peakOverlay"></div>
+  </div>
+  <dialog id="introModal" aria-labelledby="introTitle">
+    <div class="modal-inner">
+      <div class="modal-body">
+        <p>
+          This web app is a companion to the
+          <a href="../" target="_blank" rel="noopener">
+            EMF Explorer Badge by Darcy Neal
+          </a>.
+        </p>
+        <p>
+          To use it, connect your EMF Explorer Badge to your device using a
+          <strong>3.5&nbsp;mm TRS → USB-C microphone input</strong> cable. Then start exploring!
+        </p>
+        
+        <img class="" src="../../img/badge-in-hand-thumb.jpg" alt="EMF Explorer badge" width="1436" height="1914" loading=lazy>
+        <br>
+        <p>
+          Note: This app requires microphone access. Your browser may prompt you to allow this.
+          No audio is recorded or transmitted; the app only analyzes the frequency spectrum of the signal from your badge.
+        </p>
+        <button class="btn primary" id="startExploring">Start Exploring</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+<style>
+  
+  h1{
+    margin-top: 0px;
+    margin-bottom: 5px;
+    font-family: "gloridot", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    text-align: center;
+    text-shadow: 3px 3px 8px rgba(150,150,150,0.7);
+    font-size: clamp(48px, 15vw, 96px);
+  }
+  #heading{
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1; /* Ensure it's above other content */
+  }
+  h2{
+    margin-top: 5px;
+    margin-bottom: 0px;
+    font-family: "pf-uniform", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    text-align: center;
+    text-shadow: 3px 3px 8px rgba(150,150,150,0.7);
+    font-size: clamp(32px, 8vw, 48px);
+  }
+  h3{
+    font-family: "brush-script-std", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    text-align: center;
+    /*
+    position: absolute;
+    bottom: 20px;
+    */
+    text-shadow: 3px 3px 8px rgba(150,150,150,0.7);
+    font-size: clamp(32px, 8vw, 48px);
+    /*
+    z-index: 1;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    */
+  }
+  .imgCredit{
+    font:sans-serif;
+    color: rgb(214, 214, 214);
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size:11px;
+    z-index: 1;
+  }
+  a { color: inherit; }
+  
+  /* Responsive container width */
+  #display {
+    position: relative;
+    background: rgba(34, 34, 34, 0.8);
+    border-color: rgba(0, 255, 4, 0.8);
+    border-radius: 16px;
+    padding: 20px 20px 50px 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    z-index: 1;
+    
+    /* Mobile-first: ~90% viewport width, capped */
+    width: min(90vw, 1100px);
+  }
+  
+  /* Larger screens: ~70% viewport width */
+  @media (min-width: 900px) {
+    #display {
+      width: min(70vw, 1200px);
+    }
+  }
+  
+  /* Canvas fills container width; height from aspect ratio */
+  #c {
+    display: block;
+    width: 100%;
+    aspect-ratio: 8 / 3;   /* ~800x300 look, scales nicely */
+    /* If your browser target lacks aspect-ratio support, JS below still sets height. */
+  }
+  
+  /* #c {
+  display: block;
+  border-radius: 12px;
+  background: rgba(34, 34, 34, 0.8); /* semi-transparent
+  z-index: 1;
+  } */
+  
+  /* Dark overlay
+  body::before {
+  content: "";
+  position: absolute;
+  inset: 0; /* fill entire viewport 
+  background: rgba(0,0,0,0.8); /* adjust alpha 
+  z-index: 0;
+  } */
+  
+  /* ---------- Modal styles (native <dialog>) ---------- */
+    dialog::backdrop { background: rgba(0,0,0,.6); }
+    dialog {
+      border: none;
+      border-radius: 16px;
+      padding: 0;
+      color: #eee;
+      background: #111;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      max-width: min(880px, 92vw);
+    }
+    .modal-inner {
+      display: grid;
+      grid-template-columns: 50vw;
+      grid-template-rows: 80vh;
+      gap: 16px;
+      padding: 20px;
+    }
+    .modal-body { line-height: 1.5; align-items: center; justify-content: center;}
+    .modal-body h2 { margin: 0 0 8px; font-size: 30px; font-family: system-ui, sans-serif; }
+    .modal-body p { margin: 0 0 24px; color: #ddd; }
+    .modal-body img {
+      max-width: 40%;
+      display: block;
+      margin: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    }
+    
+    .btn {
+      background:#222; color:#0def05; border:1px solid #333; padding:10px 14px; border-radius:12px;
+      cursor:pointer; font: inherit; margin:auto; display:block;
+    }
+    .btn.primary { border-color:#444; }
+    .btn:disabled { opacity:.6; cursor: default; }
+    
+    @media (max-width: 640px) {
+      .modal-inner { grid-template-columns: 1fr; }
+      .modal-side { order: -1; margin-bottom: 8px; }
+    }
+    /* Overlay stretches with the inner content area (accounts for #display padding) */
+    #peakOverlay {
+      position: absolute;
+      left: 20px;          /* match #display padding */
+      right: 20px;
+      bottom: 20px;
+      height: 20px;
+      pointer-events: none;
+    }
+    
+    .peak-label {
+      position: absolute;
+      top: 3px;
+      font: 16px/1.2 system-ui, sans-serif;
+      white-space: nowrap;
+      text-shadow: 0 0 4px rgba(0,0,0,.6);
+      transform: translateX(-50%);
+    }
+    
+  
+#display { border: 1px solid var(--line); }
+#c { min-height: 240px; }
+dialog { max-height: 90vh; overflow: auto; }
+.modal-body .ph { max-width: 40%; margin: 0 auto 16px; min-height: 140px; aspect-ratio: 4 / 3; border-radius: 12px; }</style>
+<script>
+    // ---------- Modal wiring ----------
+    const modal = document.getElementById('introModal');
+    const startBtn = document.getElementById('startExploring');
+    
+    window.addEventListener('DOMContentLoaded', () => {
+      try { modal.showModal(); } catch(e) { /* fallback if dialog unsupported */ }
+    });
+    
+    // ---------- Helpers ----------
+    function hzLabel(f) {
+      return (f >= 1000) ? (f/1000).toFixed(f >= 10000 ? 0 : 1) + " kHz" : Math.round(f) + " Hz";
+    }
+    
+    function pickPeaks(bins, nyquist, freqToX, canvasCssWidth, opts = {}) {
+      const {
+        maxPeaks = 3,
+        relThreshold = 0.6,
+        growSeparation = true,
+        minPxLow = 44,
+        minPxHigh = 88
+      } = opts;
+      
+      const N = bins.length;
+      let maxVal = 1; for (let i=0;i<N;i++) if (bins[i] > maxVal) maxVal = bins[i];
+      const thresh = maxVal * relThreshold;
+      
+      const candidates = [];
+      for (let i=1;i<N-1;i++) {
+        const v = bins[i];
+        if (v >= thresh && v > bins[i-1] && v >= bins[i+1]) candidates.push({ i, v });
+      }
+      if (!candidates.length) {
+        let imax = 0; for (let i=1;i<N;i++) if (bins[i] > bins[imax]) imax = i;
+        candidates.push({ i: imax, v: bins[imax] });
+      }
+      
+      candidates.sort((a,b) => b.v - a.v);
+      const peaks = [];
+      const binToHz = i => i * nyquist / N;
+      
+      for (const c of candidates) {
+        const f = binToHz(c.i);
+        const x = freqToX(f);
+        const requiredPx = growSeparation
+        ? (minPxLow + (minPxHigh - minPxLow) * (x / Math.max(1, canvasCssWidth)))
+        : minPxLow;
+        
+        const farEnough = peaks.every(p => Math.abs(freqToX(binToHz(p.i)) - x) >= requiredPx);
+        if (farEnough) {
+          peaks.push(c);
+          if (peaks.length >= maxPeaks) break;
+        }
+      }
+      return peaks;
+    }
+    
+    
+    
+    // ---------- Analyzer (starts on Start Exploring) ----------
+    let started = false;
+    async function startExploring() {
+      if (started) return;
+      started = true;
+      
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') {
+        try { await audioCtx.resume(); } catch(_) {}
+      }
+      
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation:false, noiseSuppression:false, autoGainControl:false }
+      });
+      
+      const src = audioCtx.createMediaStreamSource(stream);
+      const analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 8192;
+      analyser.smoothingTimeConstant = 0.8;
+      analyser.minDecibels = -100;
+      analyser.maxDecibels = -20;
+      
+      src.connect(analyser);
+      
+      const bins = new Uint8Array(analyser.frequencyBinCount);
+      
+      // --- after you get canvas & ctx
+      const canvas = document.getElementById('c');
+      const ctx = canvas.getContext('2d');
+      const peakOverlay = document.getElementById('peakOverlay');
+      
+      // Fit canvas buffer to CSS size & DPI, and draw in CSS pixels
+      function resizeCanvas() {
+        const dpr = Math.max(1, window.devicePixelRatio || 1);
+        const cssW = canvas.clientWidth;
+        const cssH = canvas.clientHeight || Math.round(cssW * (3/8)); // fallback if aspect-ratio unsupported
+        
+        canvas.width  = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // draw in CSS px coordinates
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      
+      // Mapping uses CSS width so overlay aligns with canvas drawing
+      const nyquist = audioCtx.sampleRate / 2;
+      const minHz = 20;
+      const logMin = Math.log10(minHz);
+      const logMax = Math.log10(nyquist);
+      function freqToX(f) {
+        const cssW = canvas.clientWidth;
+        const norm = (Math.log10(f) - logMin) / (logMax - logMin);
+        return norm * cssW;
+      }
+      
+      
+      const peaksDiv = document.getElementById('peaks');
+      
+      function draw() {
+        analyser.getByteFrequencyData(bins);
+        
+        // Clear using CSS px
+        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+        
+        // Draw spectrum
+        const usableH = canvas.clientHeight - 30;
+        const barW = 2;
+        for (let i = 0; i < bins.length; i++) {
+          const freq = i * nyquist / bins.length;
+          if (freq < minHz) continue;
+          const v = bins[i] / 255;
+          const h = v * usableH;
+          const x = freqToX(freq);
+          ctx.fillStyle = `hsl(${200 - v*200}, 80%, ${20 + v*50}%)`;
+          ctx.fillRect(x, canvas.clientHeight - h - 20, barW, h);
+        }
+        
+        // Ticks
+        ctx.fillStyle = "#ccc";
+        ctx.font = "12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const scaleY = canvas.clientHeight - 18;
+        [20,50,100,200,500,1000,2000,5000,10000,20000].filter(f => f <= nyquist).forEach(f => {
+          const x = Math.round(freqToX(f)) + 0.5;
+          ctx.fillRect(x, scaleY, 1, 5);
+          ctx.fillText(f >= 1000 ? (f/1000)+"k" : f, x, scaleY + 6);
+        });
+        
+        // Peaks (log/pixel spacing) + overlay labels
+        const peaks = pickPeaks(bins, nyquist, freqToX, canvas.clientWidth, {
+          maxPeaks: 3,
+          relThreshold: 0.65,
+          growSeparation: true,
+          minPxLow: 44,
+          minPxHigh: 96
+        });
+        
+        peakOverlay.innerHTML = "";
+        peaks.forEach(p => {
+          const f = p.i * nyquist / bins.length;
+          if (f < minHz) return;
+          const v = bins[p.i] / 255;
+          const x = freqToX(f);
+          
+          const span = document.createElement("span");
+          span.className = "peak-label";
+          span.style.left = x + "px";
+          span.style.color = `hsl(${200 - v*200}, 80%, ${20 + v*50}%)`;
+          
+          // 👇 Exaggerated font scaling with quadratic curve
+          const baseSize = 12;   // min readable
+          const maxSize  = 32;   // max pop
+          const scaled   = v * v;   // exaggerate (try v*v*v for even stronger)
+          const fontSize = baseSize + scaled * (maxSize - baseSize);
+          span.style.fontSize = fontSize + "px";
+          
+          span.textContent = hzLabel(f);
+          peakOverlay.appendChild(span);
+          
+        });
+        
+        
+        
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+    
+    startBtn.addEventListener('click', () => {
+      modal.close();
+      startExploring().catch(err => {
+        alert("Couldn’t start microphone: " + (err?.message || err));
+        started = false;
+      });
+    });
+  
+if (document.readyState !== 'loading' && !modal.open) { try { modal.showModal(); } catch (e) {} }</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">SporkLogic</p>
+      <p>Creative designs with electricity. DIY electronics kits and workshops by Darcy Neal.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../../emf-explorer/">EMF Explorer badge</a></li>
+      <li><a href="../../emf-explorer/assembly-guide/">Assembly guide</a></li>
+      <li><a href="../../emf-explorer/frequency-monitor/">Frequency monitor</a></li>
+      <li><a href="../../workshops/">Workshops</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../../contact/">Contact</a></li>
+    </ul>
+    <ul class="foot-links">
+      <li><a href="https://www.makershed.com/products/emf" target="_blank" rel="noopener">Maker Shed</a></li>
+      <li><a href="https://ko-fi.com/sporklogic" target="_blank" rel="noopener">Ko-fi</a></li>
+      <li><a href="https://github.com/Drc3p0" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://emfexplorer.space" target="_blank" rel="noopener">emfexplorer.space</a></li>
+      <li><a href="https://darcyneal.com" target="_blank" rel="noopener">darcyneal.com</a></li>
+    </ul>
+  </div>
+  <p class="wrap foot-fine">&copy; 2026 SporkLogic</p>
+</footer>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous">&#8249;</button>
+  <button class="lb-next" aria-label="Next">&#8250;</button>
+  <figure class="lb-stage"></figure>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

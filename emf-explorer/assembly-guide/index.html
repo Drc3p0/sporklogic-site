@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assembly guide | SporkLogic</title>
+<meta name="description" content="Step-by-step soldering and assembly guide for the EMF Explorer badge, with safety notes, a video walkthrough and how the circuit works.">
+<meta property="og:title" content="Assembly guide | SporkLogic">
+<meta property="og:description" content="Step-by-step soldering and assembly guide for the EMF Explorer badge, with safety notes, a video walkthrough and how the circuit works.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sporklogic.com/img/guide-assembly-photo-full.jpg">
+<link rel="icon" href="../../img/favicon-thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+
+</head>
+<body class="">
+<header class="site-header">
+  <a class="brand" href="../../" aria-label="SporkLogic home"><img src="../../img/logo-thumb.png" alt="" width="44" height="44"><span class="brand-text">SporkLogic</span></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr">Menu</span></button>
+  <nav id="site-nav" class="site-nav"><ul><li><a href="../../emf-explorer/" aria-current=page>EMF Explorer</a></li><li><a href="../../workshops/">Workshops</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li><li class="buy"><a href="https://www.makershed.com/products/emf" target="_blank" rel="noopener">Buy the badge</a></li></ul></nav>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap narrow">
+    <h1>EMF Explorer assembly guide</h1>
+    <p class="lede">The kit lets you tune into the invisible sounds that everyday electronics emit. Each sound tells a story about how a device operates. It was designed for explorers of all skill levels, and the components and instructions here are meant to get you to a working board on the first try. Once assembled, the board is both a tool for discovery and a wearable piece of tech art with an illuminated design.</p>
+  </div>
+</section>
+<article class="wrap narrow guide">
+  <h2>New to soldering?</h2>
+  <p>Take a minute to read <a href="../../files/FullSolderComic_EN.pdf" target="_blank" rel="noopener">the soldering comic (PDF)</a>, or refer to this infographic:</p>
+  <figure class="media"><img class="" src="../../img/guide-solder-infographic-full.jpg" alt="Soldering infographic" width="1088" height="638" loading=lazy></figure>
+  <aside class="tip"><strong>Keep your iron tip tinned.</strong> Oxidation reduces solder adherence and heat transfer. Clean the tip with a sponge or brass cleaner, and always leave fresh solder on the tip when not in use.</aside>
+  <h3>Safety first</h3>
+  <ul>
+    <li><strong>Good ventilation.</strong> Avoid inhaling solder smoke. Exhale while soldering to blow fumes away.</li>
+    <li><strong>No eating or drinking while soldering.</strong> Wash your hands afterwards, as solder may contain lead.</li>
+    <li><strong>Avoid burns.</strong> Make sure the iron touches nothing but its stand while it is hot.</li>
+    <li><strong>Careful cutting.</strong> Hold the lead being cut or aim it downwards to avoid flying metal. Wear safety glasses.</li>
+  </ul>
+
+  <h2>Step 1: gather your supplies</h2>
+  <ul>
+    <li>Soldering iron (40 to 80 W recommended)</li>
+    <li>Solder</li>
+    <li>Heat-resistant surface</li>
+    <li>Fume extractor or a well-ventilated work area</li>
+    <li>Wire snips for cutting excess leads</li>
+    <li>Two AAA batteries</li>
+    <li>Headphones with a 3.5 mm plug</li>
+  </ul>
+
+  <h2>Step 2: add the components and solder them in place</h2>
+  <p>This photo is your assembly guide. Red text labels mark parts that must go in a specific orientation. Read the description for each part before inserting it. Solder components in stages so you can check your work as you go, and zoom in as needed to read the notes.</p>
+  <figure class="media"><img class="" src="../../img/guide-assembly-photo-full.jpg" alt="Annotated assembly photo of the EMF Explorer board" width="1124" height="1999" loading=lazy></figure>
+  <p>Prefer video? Watch the walkthrough, otherwise keep reading.</p>
+  <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/RpOQVFWgqNM" title="Video assembly guide of the EMF Explorer badge" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+
+  <h2>Step 3: trim the leads and inspect your work</h2>
+  <p>When cutting excess leads, hold the lead with your other hand or aim it down to avoid flying metal, and wear safety glasses. Check that every solder joint connects securely; reflow any that look dull or cracked.</p>
+
+  <h2>Step 4: connect the batteries and test</h2>
+  <p>Insert the batteries, plug in your headphones, and hold the board close to an electronic device: a phone, a power cable, even your soldering iron. You should hear its EMF in the headphones.</p>
+
+  <h2>Go exploring</h2>
+  <p>Listen to different devices and compare. How do Bluetooth headphones sound? Does the sound change between pairing and streaming? Get curious about your surroundings.</p>
+
+  <h2>About the board</h2>
+  <h3>Who is it for?</h3>
+  <p>Anyone who wants to explore their surroundings. Wear it on a lanyard to light yourself up at night. It is a good first project for anyone curious about EMF signals and electronics.</p>
+  <h3>How is it made?</h3>
+  <p>The board is designed in <a href="https://www.kicad.org/" target="_blank" rel="noopener">KiCad</a>. The art was drawn as vector layers in Affinity Designer and converted to KiCad layers with <a href="https://gingerbread.wntr.dev/" target="_blank" rel="noopener">Gingerbread</a>.</p>
+  <h3>What is EMF?</h3>
+  <p>Every conductive material can act as an antenna, picking up small currents from electromagnetic waves, which can be amplified and heard. Anything that sends out electronic signals also radiates them into the space around it, where a coil of wire, like the inductors on this board, can pick them up. Electromagnetic disturbances from household electronics mostly fall between 20 Hz and 20 kHz, within the range of human hearing. The circuit amplifies those signals by a factor of roughly 1000.</p>
+  <h3>How does it work?</h3>
+  <p>Inductors on the board detect changing magnetic fields. A changing field near an inductor induces a voltage, and that voltage is what gets amplified and sent to your headphones.</p>
+  <h3>What can you detect?</h3>
+  <ul>
+    <li>Power supplies: low-frequency hums</li>
+    <li>Light switches: the moment a circuit connects</li>
+    <li>Computers and monitors: internal operational emissions</li>
+    <li>Dimmer switches and motor speed controllers: variable-frequency noise</li>
+    <li>Telecommunication devices: power circuit emissions</li>
+    <li>Microwave ovens: transformers and magnetrons</li>
+    <li>Bluetooth headphones: internal electronics</li>
+    <li>Remote controls: IR emitters and other emissions</li>
+  </ul>
+  <h3>Want to learn more?</h3>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=bHIhgxav9LY" target="_blank" rel="noopener">Veritasium on how signals create magnetic fields around wires</a></li>
+    <li><a href="https://science.nasa.gov/ems/" target="_blank" rel="noopener">NASA's guide to the electromagnetic spectrum</a></li>
+    <li><a href="http://websdr.ewi.utwente.nl:8901" target="_blank" rel="noopener">University of Twente's WebSDR tunable receiver</a></li>
+    <li><a href="https://github.com/drc3p0/emf-explorer-badge" target="_blank" rel="noopener">KiCad files on GitHub</a></li>
+    <li><a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/" target="_blank" rel="noopener">The EMF Explorer in Make: Volume 90</a></li>
+  </ul>
+  <p class="actions"><a class="button" href="https://www.makershed.com/products/emf" target="_blank" rel="noopener">Buy a kit from Maker Shed</a><a class="button ghost" href="../frequency-monitor/">Open the frequency monitor</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">SporkLogic</p>
+      <p>Creative designs with electricity. DIY electronics kits and workshops by Darcy Neal.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../../emf-explorer/">EMF Explorer badge</a></li>
+      <li><a href="../../emf-explorer/assembly-guide/">Assembly guide</a></li>
+      <li><a href="../../emf-explorer/frequency-monitor/">Frequency monitor</a></li>
+      <li><a href="../../workshops/">Workshops</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../../contact/">Contact</a></li>
+    </ul>
+    <ul class="foot-links">
+      <li><a href="https://www.makershed.com/products/emf" target="_blank" rel="noopener">Maker Shed</a></li>
+      <li><a href="https://ko-fi.com/sporklogic" target="_blank" rel="noopener">Ko-fi</a></li>
+      <li><a href="https://github.com/Drc3p0" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://emfexplorer.space" target="_blank" rel="noopener">emfexplorer.space</a></li>
+      <li><a href="https://darcyneal.com" target="_blank" rel="noopener">darcyneal.com</a></li>
+    </ul>
+  </div>
+  <p class="wrap foot-fine">&copy; 2026 SporkLogic</p>
+</footer>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous">&#8249;</button>
+  <button class="lb-next" aria-label="Next">&#8250;</button>
+  <figure class="lb-stage"></figure>
+</div>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>
