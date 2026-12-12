@@ -10,5 +10,65 @@
   "assembly_video": "RpOQVFWgqNM",
   "alt_guide_url": "https://docs.google.com/document/d/e/2PACX-1vR_fo_3F7tiXv0HrSawu8dh1HcMzmc6Xn3Dhno6ykJKzl8ml094MviTTnMJymw66YqikvW99SePmipq/pub",
   "email": "",
-  "formspreeId": ""
+  "formspreeId": "",
+  "stores": [
+    {
+      "name": "Maker Shed",
+      "region": "US, ships worldwide",
+      "blurb": "Soldering kit.",
+      "url": "https://www.makershed.com/products/emf",
+      "cta": "Shop now"
+    },
+    {
+      "name": "iFixit",
+      "region": "US, ships worldwide",
+      "blurb": "Soldering kit.",
+      "url": "https://www.ifixit.com/products/emf-explorer-kit",
+      "cta": "Shop now"
+    },
+    {
+      "name": "Pimoroni",
+      "region": "UK, ships worldwide",
+      "blurb": "Soldering kit.",
+      "url": "https://shop.pimoroni.com/products/emf-explorer-badge",
+      "cta": "Shop now"
+    },
+    {
+      "name": "New Media Contemporary",
+      "region": "Dallas, TX",
+      "blurb": "Soldering kit, online or at the gallery.",
+      "url": "https://www.newmediacontemporary.com/store/p/spork-logic-emf-explorer-badge-soldering-kit-diy-kit",
+      "cta": "Shop now"
+    },
+    {
+      "name": "SporkLogic direct",
+      "region": "Local pickup",
+      "blurb": "Order direct for local pickup from SporkLogic.",
+      "url": "https://ko-fi.com/s/437e353366",
+      "cta": "Order"
+    },
+    {
+      "name": "OSH Park",
+      "region": "Circuit board only",
+      "blurb": "V1 circuit board only. Source your own parts.",
+      "url": "https://oshpark.com/shared_projects/bRVDS1Pq",
+      "cta": "Order board",
+      "kit": false
+    },
+    {
+      "name": "Build your own",
+      "region": "Source available",
+      "blurb": "Download the KiCad design files (CC BY-NC-SA 4.0).",
+      "url": "https://github.com/drc3p0/emf-explorer-badge",
+      "cta": "View on GitHub",
+      "kit": false
+    }
+  ],
+  "sameAs": [
+    "https://github.com/drc3p0/emf-explorer-badge",
+    "https://hachyderm.io/@drc3p0",
+    "https://instagram.com/drc3p0",
+    "https://ko-fi.com/sporklogic",
+    "https://emfexplorer.space"
+  ]
 }

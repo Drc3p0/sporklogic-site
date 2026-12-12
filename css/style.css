@@ -92,6 +92,16 @@ h3 { font-size: 22px; font-weight: 700; }
 .ws h3 { margin-bottom: .3em; }
 .ws p { margin: 0; color: var(--muted); }
 
+/* where to buy */
+#buy { scroll-margin-top: 88px; }
+.store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 32px; }
+.store { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; color: var(--text); text-decoration: none; }
+.store:hover, .store:focus-visible { border-color: var(--copper); }
+.store-region { font-size: 13px; color: var(--muted); }
+.store strong { font-family: Syne, sans-serif; font-size: 20px; }
+.store p { margin: 0; color: var(--muted); flex: 1; }
+.store-cta { color: var(--copper); font-weight: 600; margin-top: 8px; }
+
 /* placeholders for photos still being restored */
 .ph { display: grid; place-content: center; text-align: center; gap: 4px; background: repeating-linear-gradient(135deg, var(--ink-2) 0 14px, var(--surface) 14px 28px); border: 1px dashed var(--line); color: var(--muted); min-height: 220px; padding: 20px; aspect-ratio: 4 / 3; }
 .ph span { font-family: var(--display); font-weight: 700; color: var(--text); }
