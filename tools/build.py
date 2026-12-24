@@ -42,9 +42,9 @@ def nav(depth, active):
     links = [('emf-explorer/', 'EMF Explorer', 'emf'), ('workshops/', 'Workshops', 'workshops'), ('about/', 'About', 'about'), ('contact/', 'Contact', 'contact')]
     lis = ''.join(f'<li><a href="{r}{h}"{" aria-current=page" if active == k else ""}>{t}</a></li>' for h, t, k in links)
     return f'''<header class="site-header">
-  <a class="brand" href="{r}" aria-label="SporkLogic home">{brand}</a>
+  <a class="brand" href="{r or "./"}" aria-label="SporkLogic home">{brand}</a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr">Menu</span></button>
-  <nav id="site-nav" class="site-nav"><ul>{lis}<li class="buy"><a href="{r}emf-explorer/#buy">Buy the badge</a></li></ul></nav>
+  <nav id="site-nav" class="site-nav"><ul>{lis}<li class="buy"><a href="{r}emf-explorer/#buy">Find a kit</a></li></ul></nav>
 </header>'''
 
 def footer(depth):
@@ -53,12 +53,13 @@ def footer(depth):
   <div class="wrap foot-grid">
     <div>
       <p class="foot-brand">SporkLogic</p>
-      <p>Creative designs with electricity. DIY electronics kits and workshops by Darcy Neal.</p>
+      <p>DIY electronics kits and workshops by Darcy Neal.</p>
     </div>
     <ul class="foot-links">
       <li><a href="{r}emf-explorer/">EMF Explorer badge</a></li>
       <li><a href="{r}emf-explorer/assembly-guide/">Assembly guide</a></li>
       <li><a href="{r}emf-explorer/frequency-monitor/">Frequency monitor</a></li>
+      <li><a href="{r}emf-explorer/zine/">EMF Explorer zine</a></li>
       <li><a href="{r}workshops/">Workshops</a></li>
       <li><a href="{r}about/">About</a></li>
       <li><a href="{r}contact/">Contact</a></li>
@@ -83,7 +84,7 @@ def footer(depth):
 
 def shell(depth, title, active, body, desc=None, og_key=None, extra_head='', body_class='', jsonld=()):
     r = rel(depth)
-    full = 'SporkLogic. Creative designs with electricity' if title == 'Home' else f'{title} | SporkLogic'
+    full = 'SporkLogic | Electronics kits and workshops by Darcy Neal' if title == 'Home' else f'{title} | SporkLogic'
     desc = desc or CFG['description']
     og = A.get(og_key) or A.get('badge-in-hand')
     ogtag = f'<meta property="og:image" content="{esc(CFG["url"])}/{og["full"]}">\n<meta property="og:image:width" content="{og["w"]}">\n<meta property="og:image:height" content="{og["h"]}">\n<meta name="twitter:card" content="summary_large_image">' if og else '<meta name="twitter:card" content="summary">'
@@ -128,17 +129,50 @@ def write(path, content):
     open(full, 'w').write(content); print('wrote', path)
 
 # ---------- content ----------
-VENUES = ['School of the Art Institute of Chicago', 'Perot Museum of Science', 'Pacific Northwest College of Art', 'Synth Library',
-          'Dallas Makerspace', 'Portland Community College', 'Portland State University', 'Pumping Station: One',
-          'Oregon Museum of Science and Industry', 'dadaLab', 'Make+Think+Code', 'CETI Institute', 'Chaos Communication Camp', 'BornHack']
-WORKSHOPS = [
-    ('Soldering workshops', 'Build a kit from parts to a working, wearable board. First-timers welcome; the EMF Explorer badge is the usual kit.'),
-    ('Sensing the world', 'Pure Data, Meshtastic and EMF: listen to and map the signals around you.'),
-    ('DIY synth exploration', 'Alternative circuit design and build-your-own synthesizer sessions.'),
-    ('Soft circuitry', 'Conductive thread, soft speakers and textile electronics.'),
-    ('Exploring immersive technologies', 'Interactive installations and the hardware behind them.'),
-    ('Intro to creative design with KiCad', 'Turn artwork into a printed circuit board.'),
-]
+VENUES = {'Colleges and universities': ['School of the Art Institute of Chicago',
+                               'Pacific Northwest College of Art · '
+                               'Make+Think+Code',
+                               'Portland Community College',
+                               'Portland State University · CETI Institute'],
+ 'Museums, studios and residencies': ['Oregon Museum of Science and Industry',
+                                      'Perot Museum of Nature and Science',
+                                      'Arai-Eek residency · Chiang Mai',
+                                      'dadaLab',
+                                      'Synth Library'],
+ 'Makerspaces and hackerspaces': ['Chaihuo Makerspace · Shenzhen',
+                                  'Dallas Makerspace',
+                                  'PDX Hackerspace',
+                                  'Pumping Station: One'],
+ 'Conferences, camps and fairs': ['Bay Area Maker Faire',
+                                  'BornHack · Denmark',
+                                  'Chaos Communication Camp',
+                                  'Chaos Communication Congress · Germany',
+                                  'DEF CON',
+                                  'HOPE',
+                                  'Open Hardware Summit',
+                                  'ToorCamp',
+                                  'WHY2025 · Netherlands']}
+WORKSHOPS = [('Learn to solder',
+  'Build a light-up Pathlighter badge or an EMF Explorer. I’ll show you how to solder, check your connections and troubleshoot the board. '
+  'With the EMF Explorer, we can finish with a listening walk.'),
+ ('Build a synthesizer',
+  'Wire up a sound circuit and create custom inputs to modify the sound. Try a knob, a touch pad or a light sensor. What happens when you '
+  'use a shadow to change the pitch?'),
+ ('Exploratory circuit design',
+  'Use unconventional materials to create circuits on fabric, paper and other flexible surfaces. Make a touch interface, a soft speaker or '
+  'a wearable sensor. We can work with conductive thread, copper tape or shapes cut from copper foil.'),
+ ('Creative circuit design',
+  'Bring your artwork into KiCad and modify the layers to turn it into a fully functional, multilayered piece of art. Use copper to draw '
+  'reflective details, add color with silkscreen or let light shine through the board.'),
+ ('Sensing the world',
+  'Use the EMF Explorer to listen to everyday electronics, connect sensors to Pure Data to control sound or build a MIDI controller with '
+  'Arduino. We can also explore radio networks with Meshtastic.'),
+ ('Interactive design for installations',
+  'Trace the path from a visitor’s gestures to visual and audible feedback. We’ll explore the hardware that brings installations to life. '
+  'Try using distance to change the brightness of a light or movement to shape a sound.'),
+ ('Freeform LED sculpture',
+  'Bend wire and solder LEDs into a three-dimensional circuit. The wire carries power and holds the sculpture together. Try a geometric '
+  'shape, a line drawing in space or a small freestanding figure.')]
 BADGE_GALLERY = [('badge-kid', 'A kid listening to the EMF Explorer badge'), ('badge-robot', 'Listening to a robot with the badge'), ('badge-open-sign', 'Holding the badge to a neon open sign'),
                  ('badge-field', 'The badge held up in a field'), ('badge-meter', 'Listening to a power meter'), ('badge-scooter', 'Listening to an electric scooter'),
                  ('badge-illuminated', 'The illuminated back of the badge'), ('badge-packaging', 'The badge with its packaging'), ('badge-toorcamp', 'EMF workshop at ToorCamp'), ('badge-floral', 'Floral EMF badge artwork')]
@@ -160,22 +194,14 @@ def contact_form(depth, subject='Website inquiry', cta='Send'):
   <button class="button" type="submit">{cta}</button>
 </form>'''
     em = CFG.get('email')
-    return f'<p><a class="button" href="mailto:{esc(em)}?subject={esc(subject)}">Email {esc(em)}</a></p>' if em else '<p class="muted">Contact form coming soon.</p>'
+    return f'<p><a class="button" href="mailto:{esc(em)}?subject={esc(subject)}">Email {esc(em)}</a></p>' if em else '<p><a class="button" href="https://darcyneal.com/contact/">Contact me at darcyneal.com ↗</a></p>'
 
-def store_grid():
-    cards = ''.join(f'''<a class="store" href="{esc(st["url"])}" target="_blank" rel="noopener">
-        <span class="store-region">{esc(st["region"])}</span>
-        <strong>{esc(st["name"])}</strong>
-        <p>{esc(st["blurb"])}</p>
-        <span class="store-cta">{esc(st["cta"])}</span>
-      </a>''' for st in CFG['stores'])
-    return f'''<section class="section" id="buy">
-  <div class="wrap">
-    <h2>Where to get one</h2>
-    <p class="lede-sm">Buy a kit online, pick one up in Dallas, order just the circuit board, or build your own from the design files.</p>
-    <div class="store-grid">{cards}</div>
-  </div>
-</section>'''
+def store_rows():
+    return '\n'.join(
+        f'<div class="seller"><a href="{esc(st["url"])}">{esc(st["name"])} ↗</a>'
+        f'<span>{esc(st["region"])}</span></div>'
+        for st in CFG['stores'] if st.get('kit', True)
+    )
 
 def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>'
@@ -189,7 +215,7 @@ def org_ld():
 
 def product_ld():
     im = A.get('badge-in-hand')
-    offers = [{"@type": "Offer", "url": st['url'], "availability": "https://schema.org/InStock", "seller": {"@type": "Organization", "name": st['name'] if st['name'] != 'SporkLogic direct' else 'SporkLogic'}}
+    offers = [{"@type": "Offer", "url": st['url'], "seller": {"@type": "Organization", "name": st['name'] if st['name'] != 'SporkLogic direct' else 'SporkLogic'}}
               for st in CFG['stores'] if st.get('kit', True)]
     o = {"@context": "https://schema.org", "@type": "Product", "name": "EMF Explorer badge", "alternateName": "EMF Explorer soldering kit",
          "description": "A beginner through-hole soldering kit. Build a glowing wearable badge that turns the electromagnetic fields of everyday electronics into sound through headphones.",
@@ -204,108 +230,62 @@ def crumbs(*items):
 
 def build_home():
     d = 0
-    body = f'''<section class="hero">
-  <canvas id="field" class="field" aria-hidden="true"></canvas>
-  <div class="wrap hero-inner">
-    <h1>Hear the invisible.</h1>
-    <p class="lede">SporkLogic makes educational electronics kits you build yourself, and runs the workshops to build them in. The EMF Explorer badge turns the electromagnetic noise of everyday devices into sound.</p>
-    <p class="actions"><a class="button" href="emf-explorer/">Meet the EMF Explorer badge</a><a class="button ghost" href="workshops/">Book a workshop</a></p>
-  </div>
+    body = f'''<section class="split wrap feature">
+  <div>
+  <small>EMF Explorer  /  DIY soldering kit</small>
+  <h1>What does your trackpad sound like?</h1>
+  <p>Plug headphones into the EMF Explorer and hold it over your laptop. Move one finger across the trackpad. Hear that click? The little coil on the board picks up changes in the magnetic field nearby.</p><a class="button" href="https://youtu.be/{esc(CFG["sound_video"])}">▶  Hear the badge</a><a href="emf-explorer/">See the kit →</a>
+  <p>Designed by Darcy Neal · <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/">Read my Make: article</a></p></div>
+  <div class="photo fit">{img('badge-in-hand', 'Illuminated EMF Explorer in a hand', d, lazy=False)}</div>
 </section>
-
-<section class="section">
-  <div class="wrap split">
-    <figure class="media">{img('home-kid-listening', 'A kid listening through headphones to the EMF Explorer badge', d, lazy=False)}</figure>
-    <div class="copy">
-      <h2>Electronics you can hear working</h2>
-      <p>Every charger, screen and Bluetooth earbud leaks a little electromagnetic field. The EMF Explorer badge picks it up with a coil, amplifies it about a thousand times, and plays it through headphones. Phones chirp. Dimmers buzz. A laptop trackpad clicks when it senses a finger.</p>
-      <p>The kit is a through-hole soldering project with illuminated PCB art on the back, so the finished board is also a badge you can wear at night. No electronics experience needed. Ages 14 and up; two AAA batteries not included.</p>
-      <p class="actions"><a class="button" href="emf-explorer/#buy">Where to buy a kit</a><a class="textlink" href="emf-explorer/">Everything about the badge</a></p>
-    </div>
-  </div>
+<section class="split wrap feature">
+  <div>
+  <small>Workshops</small>
+  <h2>First time holding a soldering iron?</h2>
+  <p>I’m Darcy Neal. I teach people to solder by making things they can listen to, from this badge to a synthesizer. I work with groups of all sizes, from a handful of beginners around a table to a conference room full of people at events.</p><a class="button" href="workshops/">Host a workshop</a></div>
+  <div class="photo">{img('home-mf24', 'Participants soldering at Maker Faire 2024', d, lazy=True)}</div>
 </section>
-
-<section class="section band">
-  <div class="wrap">
-    <h2>Workshops that leave with a working board</h2>
-    <p class="lede-sm">Hands-on sessions on soldering, synth building, soft circuitry and signal sensing, taught at museums, universities, makerspaces and hacker camps across the US and Europe.</p>
-    <div class="strip">
-      {img('home-workshop', 'Participants at an electronics building workshop', d)}
-      {img('home-synth-workshop', 'Synth building workshop', d)}
-      {img('home-mf24', 'Soldering workshop at Maker Faire 2024', d)}
-      {img('home-pxl', 'Workshop, June 2025', d)}
-    </div>
-    <p class="actions"><a class="button ghost" href="workshops/">See the workshops</a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap three">
-    <div><h3>Open hardware</h3><p>KiCad design files for the badge are on <a href="https://github.com/drc3p0/emf-explorer-badge" target="_blank" rel="noopener">GitHub</a>. The artwork is drawn in vector layers and converted to copper and soldermask.</p></div>
-    <div><h3>Made in Make: magazine</h3><p>The badge appeared in <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/" target="_blank" rel="noopener">Make: Volume 90</a> and ships through the Maker Shed.</p></div>
-    <div><h3>By Darcy Neal</h3><p>New media artist and educator with fifteen years of interactive hardware behind the brand. <a href="about/">More about SporkLogic</a>, or the full portfolio at <a href="https://darcyneal.com" target="_blank" rel="noopener">darcyneal.com</a>.</p></div>
-  </div>
+<section class="wrap feature">
+  <h2>Already have a badge?</h2>
+  <nav class="actions"><a href="emf-explorer/assembly-guide/">Assembly guide</a><a href="emf-explorer/frequency-monitor/">Frequency monitor</a><a href="emf-explorer/zine/">Zine</a></nav>
 </section>'''
-    write('index.html', shell(d, 'Home', 'home', body, og_key='home-kid-listening', extra_head='<script src="js/field.js" defer></script>', body_class='home', jsonld=[org_ld(), {"@context": "https://schema.org", "@type": "WebSite", "name": "SporkLogic", "url": CFG['url'] + '/', "publisher": {"@id": CFG['url'] + '/#org'}}]))
+    write('index.html', shell(d, 'Home', 'home', body, og_key='badge-in-hand', body_class='home', jsonld=[org_ld(), {"@context": "https://schema.org", "@type": "WebSite", "name": "SporkLogic", "url": CFG['url'] + '/', "publisher": {"@id": CFG['url'] + '/#org'}}]))
 
 def build_emf():
     d = 1
-    body = f'''<section class="page-head">
-  <div class="wrap">
-    <h1>EMF Explorer badge</h1>
-    <p class="lede">A pocket-sized listening device for the electromagnetic world. Build it, wear it, and go find out what your toaster sounds like.</p>
-    <p class="actions">
-      <a class="button" href="#buy">Where to buy</a>
-      <a class="button ghost" href="assembly-guide/">Assembly guide</a>
-      <a class="button ghost" href="frequency-monitor/">Frequency monitor</a>
-      <a class="button ghost" href="zine/">Read the zine</a>
-    </p>
-  </div>
+    board_url = next(st['url'] for st in CFG['stores'] if st['name'] == 'OSH Park')
+    files_url = next(st['url'] for st in CFG['stores'] if st['name'] == 'Build your own')
+    body = f'''<section class="split wrap feature">
+  <div>
+  <small>Through-hole soldering kit · Ages 14+</small>
+  <h1>EMF Explorer</h1>
+  <p>The EMF Explorer is a wearable soldering kit that lets you hear changing magnetic fields around everyday electronics. Try a laptop charger, a dimmer switch or a glowing sign. Move the board a few inches and listen for the difference.</p><a class="button" href="#buy">Find a kit</a><a href="https://youtu.be/{esc(CFG["sound_video"])}">▶ Sound examples</a>
+  <p>Beginner friendly. You’ll need a soldering iron, solder, wire cutters and headphones with a 3.5 mm plug. The badge runs on two AAA batteries (sold separately).</p></div>
+  <div class="photo fit">{img('badge-floral', 'Two sides of the badge shown outdoors', d, lazy=False)}</div>
 </section>
-<section class="section">
-  <div class="wrap split">
-    <figure class="media">{img('badge-in-hand', 'The assembled EMF Explorer badge held in a hand', d, lazy=False)}</figure>
-    <div class="copy">
-      <h2>What it does</h2>
-      <p>The EMF Explorer badge is an electromagnetic frequency sensing circuit that lets you listen to the hidden electromagnetic activity around you. Bluetooth hardware has a sound when it is working. Phones have a sound when they transmit data. A laptop touchpad makes a sound when it detects a touch. Electronics emit these signals all the time; this board makes them audible through headphones or an external speaker.</p>
-      <p>The finished PCB is also a wearable badge with illuminated art, good for lighting yourself up at night while you sniff out hidden (and possibly otherworldly) signals.</p>
-      <h3>Good to know</h3>
-      <ul>
-        <li>Through-hole soldering kit; a soldering iron and solder are needed</li>
-        <li>Runs on two AAA batteries (not included)</li>
-        <li>3.5 mm headphone output</li>
-        <li>Ages 14 and up</li>
-        <li>No previous electronics experience required</li>
-      </ul>
-    </div>
-  </div>
+<section class="wrap feature">
+  <h2>Already have a kit?</h2>
+  <p>Start with the illustrated assembly guide. Once your badge is working, plug in headphones and try a laptop charger. Turn the badge slowly in your hand. Can you find an angle where the hum almost disappears?</p>
+  <nav class="actions"><a href="../emf-explorer/assembly-guide/">Assembly guide</a><a href="../emf-explorer/frequency-monitor/">Frequency monitor</a><a href="../emf-explorer/zine/">Zine</a></nav>
+  <p>For more about the project, visit <a href="{esc(CFG["emf_site"])}">emfexplorer.space ↗</a>.</p>
 </section>
-{store_grid()}
-<section class="section band">
-  <div class="wrap">
-    <h2>Sound examples</h2>
-    <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/{esc(CFG["sound_video"])}" title="EMF Explorer badge sound examples" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-  </div>
+<section class="split wrap feature">
+  <div>
+  <h2>The drawing is part of the circuit board.</h2>
+  <p>I drew the artwork in layers, then used Gingerbread to bring those shapes into KiCad. The copper and solder mask form the image you see when the lights come on.</p>
+  <p>A coil picks up changing magnetic fields. The circuit amplifies the tiny voltage from the coil so you can hear it through headphones.</p><a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/">Read my EMF Explorer article in Make: ↗</a></div>
+  <div class="photo fit">{img('badge-illuminated', 'Green light shining through the artwork', d, lazy=True)}</div>
 </section>
-<section class="section">
-  <div class="wrap">
-    <h2>Out in the world</h2>
-    {gallery(BADGE_GALLERY, d)}
-  </div>
+<section class="wrap feature" id="buy">
+  <h2>Where to buy the kit</h2>{store_rows()}
+  <h3>Just need a board?</h3>Order the <a href="{esc(board_url)}">V1 board from OSH Park</a> and source your own parts. Or download the <a href="{esc(files_url)}">KiCad files</a> (CC BY-NC-SA 4.0).
 </section>
-<section class="section">
-  <div class="wrap three">
-    <div><h3>Build it</h3><p>The <a href="assembly-guide/">assembly guide</a> covers tools, safety, every component and a video walkthrough. Got a green or purple board from the Open Hardware Summit, ToorCamp or dadaLab? <a href="{esc(CFG["alt_guide_url"])}" target="_blank" rel="noopener">That guide is here</a>.</p></div>
-    <div><h3>See what it hears</h3><p>The <a href="frequency-monitor/">frequency monitor</a> is a browser app that plots the badge's signal live. You need a 3.5 mm to USB-C microphone cable.</p></div>
-    <div><h3>Dig deeper</h3><p>KiCad files on <a href="https://github.com/drc3p0/emf-explorer-badge" target="_blank" rel="noopener">GitHub</a>, the write-up in <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/" target="_blank" rel="noopener">Make: Volume 90</a>, and the product site at <a href="{esc(CFG["emf_site"])}" target="_blank" rel="noopener">emfexplorer.space</a>.</p></div>
-  </div>
-</section>
-<section class="section band">
-  <div class="wrap narrow">
-    <h2>Want a badge workshop?</h2>
-    <p>Get in touch about hosting a soldering session, or to hear about future kits.</p>
-    {contact_form(d, 'EMF Explorer inquiry')}
-  </div>
+<section class="wrap feature">
+  <h2>Listen to the badge</h2>
+
+  <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/{esc(CFG['sound_video'])}" title="EMF Explorer sound examples" loading="lazy" allowfullscreen></iframe></div>
+
+  <details><summary>Photos from the field</summary>{gallery(BADGE_GALLERY, d)}</details>
 </section>'''
     write('emf-explorer/index.html', shell(d, 'EMF Explorer badge', 'emf', body, 'The EMF Explorer badge is a soldering kit that lets you hear the electromagnetic fields of everyday electronics. Guide, sound examples, frequency monitor and where to buy.', og_key='badge-in-hand', jsonld=[product_ld(), crumbs(('Home', ''), ('EMF Explorer badge', 'emf-explorer/'))]))
 
@@ -316,7 +296,7 @@ def build_guide():
     body = f'''<section class="page-head">
   <div class="wrap narrow">
     <h1>EMF Explorer assembly guide</h1>
-    <p class="lede">The kit lets you tune into the invisible sounds that everyday electronics emit. Each sound tells a story about how a device operates. It was designed for explorers of all skill levels, and the components and instructions here are meant to get you to a working board on the first try. Once assembled, the board is both a tool for discovery and a wearable piece of tech art with an illuminated design.</p>
+    <p class="lede">Check your board against the <a href="#parts">assembly photo</a> before you start. Green or purple board from Open Hardware Summit, ToorCamp or dadaLab? Use the <a href="{esc(CFG['alt_guide_url'])}">alternate guide</a>.</p>
   </div>
 </section>
 <article class="wrap narrow guide">
@@ -326,33 +306,33 @@ def build_guide():
   <aside class="tip"><strong>Keep your iron tip tinned.</strong> Oxidation reduces solder adherence and heat transfer. Clean the tip with a sponge or brass cleaner, and always leave fresh solder on the tip when not in use.</aside>
   <h3>Safety first</h3>
   <ul>
-    <li><strong>Good ventilation.</strong> Avoid inhaling solder smoke. Exhale while soldering to blow fumes away.</li>
+    <li><strong>Good ventilation.</strong> Use local fume extraction and keep your face out of the plume.</li>
     <li><strong>No eating or drinking while soldering.</strong> Wash your hands afterwards, as solder may contain lead.</li>
-    <li><strong>Avoid burns.</strong> Make sure the iron touches nothing but its stand while it is hot.</li>
+    <li><strong>Avoid burns.</strong> Return the iron to its stand between joints.</li>
     <li><strong>Careful cutting.</strong> Hold the lead being cut or aim it downwards to avoid flying metal. Wear safety glasses.</li>
   </ul>
 
-  <h2>Step 1: gather your supplies</h2>
+  <h2>1 / Set up your bench</h2>
   <ul>
     <li>Soldering iron (40 to 80 W recommended)</li>
     <li>Solder</li>
     <li>Heat-resistant surface</li>
-    <li>Fume extractor or a well-ventilated work area</li>
+    <li>Fume extractor</li>
     <li>Wire snips for cutting excess leads</li>
     <li>Two AAA batteries</li>
     <li>Headphones with a 3.5 mm plug</li>
   </ul>
 
-  <h2>Step 2: add the components and solder them in place</h2>
+  <h2 id="parts">2 / Match each part to the photo</h2>
   <p>This photo is your assembly guide. Red text labels mark parts that must go in a specific orientation. Read the description for each part before inserting it. Solder components in stages so you can check your work as you go, and zoom in as needed to read the notes.</p>
-  <figure class="media">{img('guide-assembly-photo', 'Annotated assembly photo of the EMF Explorer board', d)}</figure>
+  <figure class="media"><a href="{rel(d)}{A['guide-assembly-photo']['full']}">{img('guide-assembly-photo', 'Annotated assembly photo of the EMF Explorer board', d)}Open full-size photo</a></figure>
   <p>Prefer video? Watch the walkthrough, otherwise keep reading.</p>
   <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/{esc(CFG["assembly_video"])}" title="Video assembly guide of the EMF Explorer badge" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 
-  <h2>Step 3: trim the leads and inspect your work</h2>
+  <h2>3 / Trim and inspect</h2>
   <p>When cutting excess leads, hold the lead with your other hand or aim it down to avoid flying metal, and wear safety glasses. Check that every solder joint connects securely; reflow any that look dull or cracked.</p>
 
-  <h2>Step 4: connect the batteries and test</h2>
+  <h2>4 / Listen</h2>
   <p>Insert the batteries, plug in your headphones, and hold the board close to an electronic device: a phone, a power cable, even your soldering iron. You should hear its EMF in the headphones.</p>
 
   <h2>Go exploring</h2>
@@ -394,119 +374,76 @@ def build_monitor():
     d = 2
     raw = open(f'{ROOT}/content/frequency-monitor.html').read()
     style = re.search(r'<style>(.*?)</style>', raw, re.S).group(1)
-    script = re.search(r'<script[^>]*>(.*?)</script>', raw, re.S).group(1)
-    dialog = re.search(r'<dialog id=.*?</dialog>', raw, re.S).group(0)
-    dialog = re.sub(r'<!--.*?-->', '', dialog, flags=re.S)
-    dialog = re.sub(r'<img[^>]*>', img('badge-in-hand', 'EMF Explorer badge', d, kind='thumb'), dialog)
-    dialog = dialog.replace('https://darcyneal.com/emf-explorer-badge/', '../')
-    # scope the app's styles so they don't fight the site chrome
-    style = re.sub(r'(^|\n)\s*body\s*\{[^}]*\}', '', style)
-    style = style.replace('position: fixed', 'position: absolute')
+    app = re.search(r'<body>(.*?)</body>', raw, re.S).group(1)
     body = f'''<section class="page-head">
   <div class="wrap narrow">
     <h1>Frequency monitor</h1>
-    <p class="lede">Plug your EMF Explorer into your computer and see what frequencies it is hearing. Connect the badge's headphone jack to a microphone input (a 3.5 mm TRS to USB-C mic cable works), allow microphone access, and start exploring. Nothing is recorded or sent anywhere; the audio is only analyzed in your browser.</p>
+    <p>Connect the headphone jack on your badge to a microphone input on your computer. If you use USB-C, choose an adapter that accepts microphone input.</p>
+    <p>Select the badge input in your device settings, then allow microphone access when prompted. Audio is analyzed in your browser without being recorded or uploaded.</p>
   </div>
 </section>
-<section class="monitor-app">
-  <div id="display">
-    <canvas id="c"></canvas>
-    <div id="peakOverlay"></div>
-  </div>
-  {dialog}
-</section>
-<style>{style}
-#display {{ border: 1px solid var(--line); }}
-#c {{ min-height: 240px; }}
-dialog {{ max-height: 90vh; overflow: auto; }}
-.modal-body .ph {{ max-width: 40%; margin: 0 auto 16px; min-height: 140px; aspect-ratio: 4 / 3; border-radius: 12px; }}</style>
-<script>{script}
-if (document.readyState !== 'loading' && !modal.open) {{ try {{ modal.showModal(); }} catch (e) {{}} }}</script>'''
-    write('emf-explorer/frequency-monitor/index.html', shell(d, 'Frequency monitor', 'emf', body, 'Live frequency monitor for the EMF Explorer badge. Runs in your browser; nothing is recorded.'))
+<section class="monitor-app">{app}</section>
+<div class="wrap narrow"><h2>Seeing your voice on the graph?</h2>
+<p>Your computer may be using its built-in microphone. Check the selected input and try again.</p></div>'''
+    write('emf-explorer/frequency-monitor/index.html', shell(d, 'Frequency monitor', 'emf', body, extra_head=f'<style>{style}</style>', desc='Live frequency monitor for the EMF Explorer badge. Runs in your browser; nothing is recorded.'))
 
 def build_zine():
     d = 2
-    body = f'''<section class="page-head"><div class="wrap narrow"><h1>EMF Explorer zine</h1><p class="lede">A short illustrated zine about the badge and the signals it hears. Flip through it here, or <a href="{esc(CFG["zine_url"])}" target="_blank" rel="noopener">open it full screen</a>.</p></div></section>
+    body = f'''<section class="page-head"><div class="wrap narrow"><h1>EMF Explorer zine</h1><p class="lede">Take the badge and a pair of headphones along as you read. Try listening to the same device while it’s idle and while you’re using it. Flip through the zine here or <a href="{esc(CFG["zine_url"])}" target="_blank" rel="noopener">open it full screen</a>.</p></div></section>
 <section class="wrap"><div class="zine-embed"><iframe src="{esc(CFG["zine_url"])}" title="EMF Explorer zine" loading="lazy" allowfullscreen></iframe></div></section>'''
     write('emf-explorer/zine/index.html', shell(d, 'EMF Explorer zine', 'emf', body, 'The EMF Explorer zine, readable online.'))
 
 def build_workshops():
     d = 1
-    cards = ''.join(f'<div class="ws"><h3>{esc(t)}</h3><p>{esc(p)}</p></div>' for t, p in WORKSHOPS)
-    venues = ', '.join(VENUES)
-    body = f'''<section class="page-head">
-  <div class="wrap">
-    <h1>Workshops</h1>
-    <p class="lede">A collection of workshops that share eccentric electronics knowledge with the community. Materials are designed to be open to all: no prior experience, and everyone leaves with something that works.</p>
-  </div>
+    topics = '\n'.join(
+        f'<details{" open" if i == 0 else ""}><summary>{esc(title)}</summary><p>{esc(text)}</p></details>'
+        for i, (title, text) in enumerate(WORKSHOPS)
+    )
+    history = ''
+    for category, hosts in VENUES.items():
+        items = ''.join(f'<li>{esc(name)}</li>' for name in hosts)
+        history += f'<div class="history"><h3>{esc(category)}</h3><ul>{items}</ul></div>\n'
+    body = f'''<section class="split wrap feature">
+  <div>
+  <small>For museums, schools and hacker camps</small>
+  <h1>Host an electronics workshop</h1>
+  <p>I teach workshops from one hour to a full day. I can bring kits or plan around the equipment you already have. Tell me how many people you expect and what you’d like them to make.</p><a class="button" href="../contact/">Plan a workshop</a>
+  <p>Sliding scale available. Past groups have ranged from a classroom to 100 people at camp.</p></div>
+  <div class="photo">{img('ws-toorcamp', 'Outdoor electronics workshop at ToorCamp', d, lazy=False)}</div>
 </section>
-<section class="section">
-  <div class="wrap">
-    <div class="ws-grid">{cards}</div>
-    <p class="muted">Also: BYO synthesizer, alternative circuit design, and custom sessions on request.</p>
-  </div>
-</section>
-<section class="section band">
-  <div class="wrap">
-    <h2>Where they have run</h2>
-    <p>{esc(venues)}, and more. Also large-scale soldering sessions at hacker camps and conferences in the US and Europe.</p>
-    {gallery(WS_GALLERY, d)}
-  </div>
-</section>
-<section class="section">
-  <div class="wrap split">
-    <div class="copy">
-      <h2>Host or attend a workshop</h2>
-      <p>Sessions run from an hour to a full day and scale from a classroom to a hundred people at a camp. Kits can be supplied, or the curriculum adapted to what you have.</p>
-      {contact_form(d, 'Workshop inquiry', 'Send inquiry')}
-    </div>
-    <div class="copy">
-      <h2>Support the work</h2>
-      <p>Workshops are run on a sliding scale. If one was useful to you, a donation on Ko-fi helps cover parts for the next one. Suggested amount is between 10 and 40 dollars.</p>
-      <p><a class="button ghost" href="{esc(CFG["kofi"])}" target="_blank" rel="noopener">Donate on Ko-fi</a></p>
-    </div>
-  </div>
+<section class="narrow wrap feature">
+  <h2>What would you like to make?</h2>{topics}
+  <p><a href="../contact/">Ask about a date →</a></p>
+  <h2 style="margin-top:1.5em">Past hosts and events</h2>{history}
+  <details><summary>Workshop photos</summary>{gallery(WS_GALLERY, d)}</details>
+  <p><a href="https://darcyneal.com/workshops/">Workshop archive ↗</a></p>
+  <h3>Support the workshops</h3>
+  <p>Contributions help cover parts for the next group. <a href="{esc(CFG["kofi"])}">Contribute on Ko-fi</a></p>
 </section>'''
-    write('workshops/index.html', shell(d, 'Workshops', 'workshops', body, 'Hands-on electronics workshops by SporkLogic: soldering, synth building, soft circuitry, EMF sensing and KiCad, for museums, schools, makerspaces and camps.', og_key='ws-ccc23'))
+    write('workshops/index.html', shell(d, 'Workshops', 'workshops', body, 'Hands-on electronics workshops by SporkLogic: soldering, synth building, soft circuitry, EMF sensing and KiCad, for museums, schools, makerspaces and camps.', og_key='ws-toorcamp'))
 
 def build_about():
     d = 1
-    body = f'''<section class="page-head"><div class="wrap narrow"><h1>About SporkLogic</h1></div></section>
-<section class="section">
-  <div class="wrap split">
-    <figure class="media">{img('about-darcy-talk', 'Darcy Neal giving an EMF talk', d, lazy=False)}</figure>
-    <div class="copy">
-      <p>SporkLogic is the work of Darcy Neal, a new media artist, cyborg and educator. With a background in sculpture, electronics and experimental music, their practice has grown over the years to cover interactive installations and experimental circuitry.</p>
-      <p>Darcy is an ongoing teaching artist, running electronics workshops at makerspaces, museums and universities. The work spans experimental additive fabrication, PCB design and open hardware, and keeps building momentum through workshops and the kits that come out of them.</p>
-      <p>SporkLogic creates educational electronics with engaging interactivity, making hardware accessible to everyone. The goal is to get people inspired, motivated and learning new skills.</p>
-      <p class="actions"><a class="button ghost" href="https://darcyneal.com" target="_blank" rel="noopener">Portfolio at darcyneal.com</a><a class="textlink" href="../contact/">Get in touch</a></p>
-    </div>
-  </div>
-</section>
-<section class="section band">
-  <div class="wrap split">
-    <figure class="media">{img('about-darcy-2023', 'Darcy Neal with electronics', d)}</figure>
-    <div class="copy">
-      <h2>Past creations</h2>
-      <p>Interactive LED walls, the Monolith synth, sound-reactive sculptures for the Flaming Lips, the Trash Hackers collective, the DynaController and more. The full archive now lives on the portfolio site.</p>
-      <p><a class="button ghost" href="https://darcyneal.com/work/" target="_blank" rel="noopener">Browse the creations archive</a></p>
-    </div>
-  </div>
+    body = f'''<section class="split wrap feature">
+  <div>
+  <small>About SporkLogic</small>
+  <h1>I’m Darcy Neal.</h1>
+  <p>SporkLogic is where I sell the electronics kits I design and teach people how to build them.</p>
+  <p>I came to electronics through sculpture and experimental music. I’ve built sound-reactive sculptures for the Flaming Lips, installations for large-scale events, synthesizers for Maker Faires, and much more.</p>
+  <p>The EMF Explorer started as a gift to the outdoor hacker camps. Since then, thousands of people have used it to learn how to solder and how electricity works.</p><a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/">Read the circuit story in Make:</a>
+  <p><a href="https://darcyneal.com/">See my installations, art and music ↗</a></p></div>
+  <div class="photo fit">{img('about-darcy-2023', 'Darcy working at the electronics bench', d, lazy=False)}</div>
 </section>'''
-    write('about/index.html', shell(d, 'About', 'about', body, 'SporkLogic is the electronics kit and workshop brand of Darcy Neal, new media artist and educator.', og_key='about-darcy-talk', jsonld=[{"@context": "https://schema.org", "@type": "Person", "name": "Darcy Neal", "url": "https://darcyneal.com", "jobTitle": "New media artist and educator", "worksFor": {"@id": CFG['url'] + '/#org'}, "sameAs": CFG.get('sameAs', [])}, crumbs(('Home', ''), ('About', 'about/'))]))
+    write('about/index.html', shell(d, 'About', 'about', body, 'SporkLogic is the electronics kit and workshop brand of Darcy Neal, new media artist and educator.', og_key='about-darcy-2023', jsonld=[{"@context": "https://schema.org", "@type": "Person", "name": "Darcy Neal", "url": "https://darcyneal.com", "jobTitle": "New media artist and educator", "worksFor": {"@id": CFG['url'] + '/#org'}, "sameAs": CFG.get('sameAs', [])}, crumbs(('Home', ''), ('About', 'about/'))]))
 
 def build_contact():
     d = 1
-    body = f'''<section class="page-head"><div class="wrap narrow"><h1>Contact</h1><p class="lede">Reach out for inquiries about kits, workshops, wholesale, or anything else.</p></div></section>
-<section class="section">
-  <div class="wrap split">
-    <figure class="media portrait">{img('contact-profile', 'Darcy Neal', d, lazy=False)}</figure>
-    <div class="copy">
-      <p>Darcy Neal designs electronic art centered around interactive technology. SporkLogic is the brand name for their electronic kits and workshops. Their history of creations is at <a href="https://darcyneal.com" target="_blank" rel="noopener">darcyneal.com</a>.</p>
-      {contact_form(d)}
-      <p class="muted small">Or find SporkLogic on <a href="{esc(CFG["kofi"])}" target="_blank" rel="noopener">Ko-fi</a> and <a href="{esc(CFG["github"])}" target="_blank" rel="noopener">GitHub</a>.</p>
-    </div>
-  </div>
+    body = f'''<section class="narrow wrap feature">
+  <small>Contact Darcy Neal</small>
+  <h1>What are you working on?</h1>
+  <p>For a workshop, include your city, possible dates, group size and experience level. For wholesale orders, tell me where you’re based and how many kits you need.</p>
+  <h3>Stuck on a build?</h3>
+  <p>Tell me which board you have, what you’ve tried and what you hear through the headphones. A clear photo of each side helps.</p>{contact_form(d, cta='Send to Darcy')}
 </section>'''
     write('contact/index.html', shell(d, 'Contact', 'contact', body, 'Contact SporkLogic about kits and workshops.'))
 
@@ -526,16 +463,16 @@ write('llms.txt', f'''# SporkLogic
 - [Assembly guide]({CFG["url"]}/emf-explorer/assembly-guide/): Step-by-step soldering guide, safety notes, video walkthrough, how the circuit works.
 - [Frequency monitor]({CFG["url"]}/emf-explorer/frequency-monitor/): Browser app that plots the badge's audio signal live from a microphone input.
 - [Zine]({CFG["url"]}/emf-explorer/zine/): The illustrated EMF Explorer zine.
-- [Workshops]({CFG["url"]}/workshops/): Soldering, synth building, soft circuitry and signal-sensing workshops; venues; booking form.
+- [Workshops]({CFG["url"]}/workshops/): Soldering, synth building, soft circuitry and signal-sensing workshops; past hosts and booking inquiries.
 - [About]({CFG["url"]}/about/): Darcy Neal and the brand.
-- [Contact]({CFG["url"]}/contact/): Inquiry form.
+- [Contact]({CFG["url"]}/contact/): Kit, wholesale and workshop inquiries.
 
 ## Key facts
 
 - Product: EMF Explorer badge, a beginner through-hole soldering kit that makes electromagnetic fields audible through headphones. The finished board is a wearable badge with illuminated PCB art.
 - Needs: soldering iron and solder, two AAA batteries (not included), wired 3.5 mm headphones.
 - Where to buy: {stores_txt}. Circuit board only from OSH Park. Design files on GitHub under CC BY-NC-SA 4.0.
-- Featured in Make: Volume 90.
+- Darcy Neal wrote about the EMF Explorer in Make: Volume 90.
 - Related site: https://emfexplorer.space (product site for the badge).
 - Portfolio of the founder: https://darcyneal.com
 

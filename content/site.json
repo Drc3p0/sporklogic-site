@@ -1,6 +1,6 @@
 {
   "url": "https://sporklogic.com",
-  "description": "SporkLogic makes educational electronics kits and runs hands-on workshops. Home of the EMF Explorer badge, a soldering kit that lets you hear the electromagnetic fields of everyday devices.",
+  "description": "DIY electronics kits and workshops by Darcy Neal. Build an EMF Explorer, listen to everyday electronics or host a workshop.",
   "buy_url": "https://www.makershed.com/products/emf",
   "kofi": "https://ko-fi.com/sporklogic",
   "github": "https://github.com/Drc3p0",
@@ -14,21 +14,21 @@
   "stores": [
     {
       "name": "Maker Shed",
-      "region": "US, ships worldwide",
+      "region": "US",
       "blurb": "Soldering kit.",
       "url": "https://www.makershed.com/products/emf",
       "cta": "Shop now"
     },
     {
       "name": "iFixit",
-      "region": "US, ships worldwide",
+      "region": "US",
       "blurb": "Soldering kit.",
       "url": "https://www.ifixit.com/products/emf-explorer-kit",
       "cta": "Shop now"
     },
     {
       "name": "Pimoroni",
-      "region": "UK, ships worldwide",
+      "region": "UK",
       "blurb": "Soldering kit.",
       "url": "https://shop.pimoroni.com/products/emf-explorer-badge",
       "cta": "Shop now"

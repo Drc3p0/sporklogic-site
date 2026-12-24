@@ -183,3 +183,36 @@ body.lb-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .menu-toggle span { transition: none; }
 }
+
+/* Photo-led introductions and workshop directory */
+.feature { padding: clamp(32px, 5vw, 56px) 0; font-size: 18px; }
+.feature + .feature { border-top: 1px solid var(--line); }
+.feature > * { min-width: 0; }
+.feature small { display: block; margin-bottom: 14px; color: var(--copper); text-transform: uppercase; font: bold 13px/1.5 Menlo, monospace; letter-spacing: .06em; }
+.feature h1, .feature h2 { font-family: "Helvetica Neue", Arial, sans-serif; letter-spacing: -.045em; text-wrap: balance; }
+.feature h1 { font-size: clamp(41px, 5.7vw, 76px); }
+.feature h2 { font-size: clamp(31px, 3.7vw, 48px); }
+.feature h3 { margin-top: 1.5em; }
+.feature p { color: #dbd4e0; max-width: 62ch; }
+.feature a:not(.button) { color: var(--trace); text-underline-offset: 4px; }
+.feature a:hover:not(.button) { color: white; }
+.feature .button { margin: 0 16px 16px 0; }
+.feature .actions { margin: 12px 0 18px; gap: 12px 24px; }
+.photo img { width: 100%; height: clamp(330px, 39vw, 490px); object-fit: cover; border-radius: 9px; }
+.photo.fit img { object-fit: contain; background: black; }
+.seller { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 18px 0; }
+.feature details { border-bottom: 1px solid var(--line); }
+.feature details + p { margin-top: 20px; }
+.feature summary { font-weight: 600; cursor: pointer; padding: 18px 0; }
+.feature summary::marker { color: var(--copper); }
+.history { display: grid; grid-template-columns: 32% 1fr; gap: 22px; border-top: 1px solid var(--line); padding: 20px 0; }
+.history h3 { margin: 0; color: var(--copper); font: 600 18px/1.4 var(--body); }
+.history ul { margin: 0; list-style: none; padding: 0; }
+@media (max-width: 900px) {
+  .photo img { height: auto; max-height: 405px; }
+  .feature { font-size: 17px; }
+  .feature h1, .feature h2, .page-head h1 { overflow-wrap: anywhere; }
+}
+@media (max-width: 650px) {
+  .history { grid-template-columns: 1fr; gap: 12px; }
+}

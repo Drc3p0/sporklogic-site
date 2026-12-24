@@ -9,16 +9,16 @@
 - [Assembly guide](https://sporklogic.com/emf-explorer/assembly-guide/): Step-by-step soldering guide, safety notes, video walkthrough, how the circuit works.
 - [Frequency monitor](https://sporklogic.com/emf-explorer/frequency-monitor/): Browser app that plots the badge's audio signal live from a microphone input.
 - [Zine](https://sporklogic.com/emf-explorer/zine/): The illustrated EMF Explorer zine.
-- [Workshops](https://sporklogic.com/workshops/): Soldering, synth building, soft circuitry and signal-sensing workshops; venues; booking form.
+- [Workshops](https://sporklogic.com/workshops/): Soldering, synth building, soft circuitry and signal-sensing workshops; past hosts and booking inquiries.
 - [About](https://sporklogic.com/about/): Darcy Neal and the brand.
-- [Contact](https://sporklogic.com/contact/): Inquiry form.
+- [Contact](https://sporklogic.com/contact/): Kit, wholesale and workshop inquiries.
 
 ## Key facts
 
 - Product: EMF Explorer badge, a beginner through-hole soldering kit that makes electromagnetic fields audible through headphones. The finished board is a wearable badge with illuminated PCB art.
 - Needs: soldering iron and solder, two AAA batteries (not included), wired 3.5 mm headphones.
-- Where to buy: Maker Shed (US, ships worldwide), iFixit (US, ships worldwide), Pimoroni (UK, ships worldwide), New Media Contemporary (Dallas, TX), SporkLogic direct (Local pickup). Circuit board only from OSH Park. Design files on GitHub under CC BY-NC-SA 4.0.
-- Featured in Make: Volume 90.
+- Where to buy: Maker Shed (US), iFixit (US), Pimoroni (UK), New Media Contemporary (Dallas, TX), SporkLogic direct (Local pickup). Circuit board only from OSH Park. Design files on GitHub under CC BY-NC-SA 4.0.
+- Darcy Neal wrote about the EMF Explorer in Make: Volume 90.
 - Related site: https://emfexplorer.space (product site for the badge).
 - Portfolio of the founder: https://darcyneal.com
 
