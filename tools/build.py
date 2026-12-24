@@ -296,6 +296,12 @@ def build_guide():
     body = f'''<section class="page-head">
   <div class="wrap narrow">
     <h1>EMF Explorer assembly guide</h1>
+    <p class="lede">Choose the guide that matches your parts. Both PDFs include the assembly diagram and can be saved for offline use.</p>
+    <ul>
+      <li><a href="{rel(d)}files/through-hole.pdf" download>Through-hole guide (PDF)</a> · Leads pass through holes in the board.</li>
+      <li><a href="{rel(d)}files/smd.pdf" download>Surface-mount guide (PDF)</a> · Small components sit on flat pads.</li>
+    </ul>
+    <h2>Through-hole instructions</h2>
     <p class="lede">Check your board against the <a href="#parts">assembly photo</a> before you start. Green or purple board from Open Hardware Summit, ToorCamp or dadaLab? Use the <a href="{esc(CFG['alt_guide_url'])}">alternate guide</a>.</p>
   </div>
 </section>
