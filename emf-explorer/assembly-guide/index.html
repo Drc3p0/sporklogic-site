@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
-
+<script src="../../js/soldering.js" defer></script>
 </head>
 <body class="">
 <header class="site-header">
@@ -38,7 +38,8 @@
       <li><a href="../../files/through-hole.pdf" download>Through-hole guide (PDF)</a> · Leads pass through holes in the board.</li>
       <li><a href="../../files/smd.pdf" download>Surface-mount guide (PDF)</a> · Small components sit on flat pads.</li>
     </ul>
-    <h2>Through-hole instructions</h2>
+    <p>Watch the technique for your kit · <a href="#through-hole">Through-hole</a> · <a href="#smd">Surface mount</a></p>
+    <h2 id="through-hole">Through-hole instructions</h2>
     <p class="lede">Check your board against the <a href="#parts">assembly photo</a> before you start. Green or purple board from Open Hardware Summit, ToorCamp or dadaLab? Use the <a href="https://docs.google.com/document/d/e/2PACX-1vR_fo_3F7tiXv0HrSawu8dh1HcMzmc6Xn3Dhno6ykJKzl8ml094MviTTnMJymw66YqikvW99SePmipq/pub">alternate guide</a>.</p>
   </div>
 </section>
@@ -46,6 +47,9 @@
   <h2>New to soldering?</h2>
   <p>Take a minute to read <a href="../../files/FullSolderComic_EN.pdf" target="_blank" rel="noopener">the soldering comic (PDF)</a>, or refer to this infographic:</p>
   <figure class="media"><img class="" src="../../img/guide-solder-infographic-full.jpg" alt="Soldering infographic" width="1088" height="638" loading=lazy></figure>
+  <video data-solder controls loop muted playsinline preload="none" poster="../../files/soldering/ThroughHole-poster.jpg"
+    aria-label="Through-hole soldering" style="display:block;width:100%;border-radius:8px;margin:16px 0 8px" src="../../files/soldering/ThroughHole.mp4"></video>
+  <a href="../../files/soldering/ThroughHole.gif">Open original GIF · Through-hole soldering</a>
   <aside class="tip"><strong>Keep your iron tip tinned.</strong> Oxidation reduces solder adherence and heat transfer. Clean the tip with a sponge or brass cleaner, and always leave fresh solder on the tip when not in use.</aside>
   <h3>Safety first</h3>
   <ul>
@@ -78,6 +82,18 @@
   <h2>4 / Listen</h2>
   <p>Insert the batteries, plug in your headphones, and hold the board close to an electronic device: a phone, a power cable, even your soldering iron. You should hear its EMF in the headphones.</p>
 
+  <h2 id="smd">Surface-mount soldering</h2>
+  <p>Use the <a href="../../files/smd.pdf">SMD placement diagram (PDF)</a> for this version of the badge.</p>
+  <h3>Tacking down a component</h3>
+  <p>Watch how the tweezers hold the part in place while the solder on the first pad melts.</p>
+  <video data-solder controls loop muted playsinline preload="none" poster="../../files/soldering/SMDsoldering-poster.jpg"
+    aria-label="Soldering a surface-mount component" style="display:block;width:100%;border-radius:8px;margin:16px 0 8px" src="../../files/soldering/SMDsoldering.mp4"></video>
+  <a href="../../files/soldering/SMDsoldering.gif">Open original GIF · Soldering a surface-mount component</a>
+  <h3>Soldering the amplifier chip</h3>
+  <p>Check the position of pin 1 against the diagram before soldering the chip.</p>
+  <video data-solder controls loop muted playsinline preload="none" poster="../../files/soldering/SMDicSoldering-poster.jpg"
+    aria-label="Soldering an IC" style="display:block;width:100%;border-radius:8px;margin:16px 0 8px" src="../../files/soldering/SMDicSoldering.mp4"></video>
+  <a href="../../files/soldering/SMDicSoldering.gif">Open original GIF · Soldering an IC</a>
   <h2>Go exploring</h2>
   <p>Listen to different devices and compare. How do Bluetooth headphones sound? Does the sound change between pairing and streaming? Get curious about your surroundings.</p>
 

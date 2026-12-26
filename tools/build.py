@@ -289,6 +289,12 @@ def build_emf():
 </section>'''
     write('emf-explorer/index.html', shell(d, 'EMF Explorer badge', 'emf', body, 'The EMF Explorer badge is a soldering kit that lets you hear the electromagnetic fields of everyday electronics. Guide, sound examples, frequency monitor and where to buy.', og_key='badge-in-hand', jsonld=[product_ld(), crumbs(('Home', ''), ('EMF Explorer badge', 'emf-explorer/'))]))
 
+def solder_demo(depth, key, title):
+    base = f'{rel(depth)}files/soldering/{key}'
+    return f'''<video data-solder controls loop muted playsinline preload="none" poster="{base}-poster.jpg"
+    aria-label="{esc(title)}" style="display:block;width:100%;border-radius:8px;margin:16px 0 8px" src="{base}.mp4"></video>
+  <a href="{base}.gif">Open original GIF · {esc(title)}</a>'''
+
 def build_guide():
     d = 2
     comic = A.get('solder-comic')
@@ -301,7 +307,8 @@ def build_guide():
       <li><a href="{rel(d)}files/through-hole.pdf" download>Through-hole guide (PDF)</a> · Leads pass through holes in the board.</li>
       <li><a href="{rel(d)}files/smd.pdf" download>Surface-mount guide (PDF)</a> · Small components sit on flat pads.</li>
     </ul>
-    <h2>Through-hole instructions</h2>
+    <p>Watch the technique for your kit · <a href="#through-hole">Through-hole</a> · <a href="#smd">Surface mount</a></p>
+    <h2 id="through-hole">Through-hole instructions</h2>
     <p class="lede">Check your board against the <a href="#parts">assembly photo</a> before you start. Green or purple board from Open Hardware Summit, ToorCamp or dadaLab? Use the <a href="{esc(CFG['alt_guide_url'])}">alternate guide</a>.</p>
   </div>
 </section>
@@ -309,6 +316,7 @@ def build_guide():
   <h2>New to soldering?</h2>
   <p>Take a minute to read {comic_link}, or refer to this infographic:</p>
   <figure class="media">{img('guide-solder-infographic', 'Soldering infographic', d)}</figure>
+  {solder_demo(d, 'ThroughHole', 'Through-hole soldering')}
   <aside class="tip"><strong>Keep your iron tip tinned.</strong> Oxidation reduces solder adherence and heat transfer. Clean the tip with a sponge or brass cleaner, and always leave fresh solder on the tip when not in use.</aside>
   <h3>Safety first</h3>
   <ul>
@@ -341,6 +349,14 @@ def build_guide():
   <h2>4 / Listen</h2>
   <p>Insert the batteries, plug in your headphones, and hold the board close to an electronic device: a phone, a power cable, even your soldering iron. You should hear its EMF in the headphones.</p>
 
+  <h2 id="smd">Surface-mount soldering</h2>
+  <p>Use the <a href="{rel(d)}files/smd.pdf">SMD placement diagram (PDF)</a> for this version of the badge.</p>
+  <h3>Tacking down a component</h3>
+  <p>Watch how the tweezers hold the part in place while the solder on the first pad melts.</p>
+  {solder_demo(d, 'SMDsoldering', 'Soldering a surface-mount component')}
+  <h3>Soldering the amplifier chip</h3>
+  <p>Check the position of pin 1 against the diagram before soldering the chip.</p>
+  {solder_demo(d, 'SMDicSoldering', 'Soldering an IC')}
   <h2>Go exploring</h2>
   <p>Listen to different devices and compare. How do Bluetooth headphones sound? Does the sound change between pairing and streaming? Get curious about your surroundings.</p>
 
@@ -374,7 +390,7 @@ def build_guide():
   </ul>
   <p class="actions"><a class="button" href="../#buy">Get a kit</a><a class="button ghost" href="../frequency-monitor/">Open the frequency monitor</a></p>
 </article>'''
-    write('emf-explorer/assembly-guide/index.html', shell(d, 'Assembly guide', 'emf', body, 'Step-by-step soldering and assembly guide for the EMF Explorer badge, with safety notes, a video walkthrough and how the circuit works.', og_key='guide-assembly-photo', jsonld=[crumbs(('Home', ''), ('EMF Explorer badge', 'emf-explorer/'), ('Assembly guide', 'emf-explorer/assembly-guide/'))]))
+    write('emf-explorer/assembly-guide/index.html', shell(d, 'Assembly guide', 'emf', body, 'Step-by-step soldering and assembly guide for the EMF Explorer badge, with safety notes, a video walkthrough and how the circuit works.', og_key='guide-assembly-photo', extra_head='<script src="../../js/soldering.js" defer></script>', jsonld=[crumbs(('Home', ''), ('EMF Explorer badge', 'emf-explorer/'), ('Assembly guide', 'emf-explorer/assembly-guide/'))]))
 
 def build_monitor():
     d = 2
