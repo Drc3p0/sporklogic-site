@@ -251,7 +251,7 @@ def build_home():
   <div>
   <small>EMF Explorer  /  DIY soldering kit</small>
   <h1>Listen to the hidden world all around you.</h1>
-  <p>From the charger next to your bed to the neon sign down the street, everyday electronics give off signals you can’t normally hear. Build your own EMF Explorer, plug in headphones and listen to how the sound changes as you move.</p><a class="button" id="hear-badge" aria-controls="sound-demo" aria-expanded="false" href="https://youtu.be/{esc(CFG["sound_video"])}">▶  Hear the badge</a><a href="emf-explorer/">See the kit →</a>
+  <p>With the EMF Explorer, you can hear the hidden frequencies emitted by the electronics all around you. Build your own badge, plug in headphones and compare the hum of a laptop charger with the buzz of a storefront neon sign.</p><a class="button" id="hear-badge" aria-controls="sound-demo" aria-expanded="false" href="https://youtu.be/{esc(CFG["sound_video"])}">▶  Hear the badge</a><a href="emf-explorer/">See the kit →</a>
   <p>Designed by Darcy Neal · <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/">Read my Make: article</a></p></div>
   <div class="demo-stage">
     <div class="photo fit">{img('badge-in-hand', 'Illuminated EMF Explorer in a hand', d, lazy=False)}</div>
@@ -463,7 +463,7 @@ def build_workshops():
     body = f'''<section class="split wrap feature">
   <div>
   <small>For museums, schools and hacker camps</small>
-  <h1>Host an electronics workshop</h1>
+  <h1>Want a workshop at your event?</h1>
   <p>I teach workshops from one hour to a full day. I can bring kits or plan around the equipment you already have. Tell me how many people you expect and what you’d like them to make.</p><a class="button" href="../contact/">Plan a workshop</a> <a href="#archive">Workshop photos ↓</a>
   <p>Sliding scale available. Past groups have ranged from a classroom to 100 people at camp.</p></div>
   <div class="photo">{img('ws-toorcamp', 'Outdoor electronics workshop at ToorCamp', d, lazy=False)}</div>
