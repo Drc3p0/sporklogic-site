@@ -129,29 +129,45 @@ def write(path, content):
     open(full, 'w').write(content); print('wrote', path)
 
 # ---------- content ----------
-VENUES = {'Colleges and universities': ['School of the Art Institute of Chicago',
-                               'Pacific Northwest College of Art · '
-                               'Make+Think+Code',
-                               'Portland Community College',
-                               'Portland State University · CETI Institute'],
- 'Museums, studios and residencies': ['Oregon Museum of Science and Industry',
-                                      'Perot Museum of Nature and Science',
-                                      'Arai-Eek residency · Chiang Mai',
-                                      'dadaLab',
-                                      'Synth Library'],
- 'Makerspaces and hackerspaces': ['Chaihuo Makerspace · Shenzhen',
-                                  'Dallas Makerspace',
-                                  'PDX Hackerspace',
-                                  'Pumping Station: One'],
- 'Conferences, camps and fairs': ['Bay Area Maker Faire',
-                                  'BornHack · Denmark',
-                                  'Chaos Communication Camp',
-                                  'Chaos Communication Congress · Germany',
-                                  'DEF CON',
-                                  'HOPE',
-                                  'Open Hardware Summit',
-                                  'ToorCamp',
-                                  'WHY2025 · Netherlands']}
+VENUES = {'Colleges and universities': [('Columbia College Chicago', 'Chicago, IL'),
+                               ('Pacific Northwest College of Art · Make+Think+Code', 'Portland, OR'),
+                               ('Portland Community College', 'Portland, OR'),
+                               ('Portland State University · CETI Institute', 'Portland, OR'),
+                               ('School of the Art Institute of Chicago', 'Chicago, IL')],
+ 'Museums, studios and residencies': [('Arai-Eek residency', 'Chiang Mai, Thailand'),
+                                      ('dadaLab', 'Austin, TX'),
+                                      ('Oil and Cotton', 'Dallas, TX'),
+                                      ('Oregon Museum of Science and Industry', 'Portland, OR'),
+                                      ('Perot Museum of Nature and Science', 'Dallas, TX'),
+                                      ('Portland Synth Library', 'Portland, OR'),
+                                      ('Salvage Vanguard Theater', 'Austin, TX')],
+ 'Makerspaces and hackerspaces': [('Chaihuo Makerspace', 'Shenzhen, China'),
+                                  ('Dallas Makerspace', 'Carrollton, TX'),
+                                  ('PDX Hackerspace', 'Portland, OR'),
+                                  ('Pumping Station: One', 'Chicago, IL')],
+ 'Conferences, camps and fairs': [('Bay Area Maker Faire', 'Vallejo, CA'),
+                                  ('BornHack', 'Gelsted, Denmark'),
+                                  ('Chaos Communication Camp', 'Mildenberg, Germany'),
+                                  ('Chaos Communication Congress', 'Hamburg, Germany'),
+                                  ('DEF CON', 'Las Vegas, NV'),
+                                  ('Hackaday Supercon', 'Pasadena, CA'),
+                                  ('HOPE', 'New York, NY'),
+                                  ('Open Hardware Summit', 'Montréal, Canada · Berlin, Germany'),
+                                  ('Teardown', 'Portland, OR'),
+                                  ('ToorCamp', 'Orcas Island, WA'),
+                                  ('WHY2025', 'Geestmerambacht, Netherlands')]}
+WORKSHOP_ARCHIVE = [('emf-explorer-workshops', 'EMF Explorer Workshops'),
+ ('creative-pcb-design-with-kicad', 'Creative PCB Design with KiCad'),
+ ('freeform-led-workshop', 'Freeform LED Workshop'),
+ ('pathlighter', 'Pathlighter'),
+ ('sonic-wear-workshop', 'Sonic Wear: Soft Speaker Workshop'),
+ ('pure-data-midi-workshop', 'Sensing the World with Pure Data'),
+ ('soft-circuitry-workshop', 'Exploring Soft Circuitry'),
+ ('chicago-workshop-series', 'Designing Analog Audio Electronics'),
+ ('nmass-analog-electronics-workshop', 'Exploring Analog Electronics'),
+ ('oil-and-cotton-workshop', 'Oil and Cotton Electronics Workshop'),
+ ('arduino-robotics-workshop', 'Arduino Robotics Workshop'),
+ ('perot-museum-workshop', 'Perot Museum Soldering Workshop')]
 WORKSHOPS = [('Learn to solder',
   'Build a light-up Pathlighter badge or an EMF Explorer. I’ll show you how to solder, check your connections and troubleshoot the board. '
   'With the EMF Explorer, we can finish with a listening walk.'),
@@ -176,11 +192,14 @@ WORKSHOPS = [('Learn to solder',
 BADGE_GALLERY = [('badge-kid', 'A kid listening to the EMF Explorer badge'), ('badge-robot', 'Listening to a robot with the badge'), ('badge-open-sign', 'Holding the badge to a neon open sign'),
                  ('badge-field', 'The badge held up in a field'), ('badge-meter', 'Listening to a power meter'), ('badge-scooter', 'Listening to an electric scooter'),
                  ('badge-illuminated', 'The illuminated back of the badge'), ('badge-packaging', 'The badge with its packaging'), ('badge-toorcamp', 'EMF workshop at ToorCamp'), ('badge-floral', 'Floral EMF badge artwork')]
-WS_GALLERY = [('ws-dadalab-talk', 'Darcy giving an EMF talk at dadaLab'), ('ws-ccc23', 'Soldering workshop at Chaos Communication Camp 2023'), ('ws-signal-2022', 'Workshop, 2022'),
-              ('ws-toorcamp', 'EMF workshop at ToorCamp'), ('ws-dadalab', 'EMF workshop at dadaLab'), ('ws-soldering-synth', 'Soldering synth-building workshop'),
-              ('ws-electronics-synth', 'Electronics synth-building workshop'), ('ws-experimental-synth', 'Experimental synth-building workshop'), ('ws-circuit-synth', 'Circuit synth-building workshop'),
-              ('ws-electronics-building', 'Electronics building workshop'), ('ws-mf24', 'Maker Faire 2024 workshop'), ('ws-pxl', 'Workshop, June 2025'), ('ws-img8067', 'Workshop'),
-              ('ws-2023-electronics-building', 'Electronics building workshop'), ('ws-2023-synth', 'Synth building workshop'), ('ws-2023-experimental', 'Experimental synth workshop'), ('ws-2023-circuit', 'Circuit building workshop')]
+WS_GALLERY = [('ws-dadalab-talk', 'Darcy giving an EMF talk at dadaLab'),
+ ('ws-ccc23', 'Soldering workshop at Chaos Communication Camp 2023'),
+ ('ws-signal-2022', 'Workshop, 2022'),
+ ('ws-dadalab', 'EMF workshop at dadaLab'),
+ ('ws-soldering-synth', 'Soldering synth-building workshop'),
+ ('ws-electronics-synth', 'Electronics synth-building workshop'),
+ ('ws-pxl', 'Workshop, June 2025'),
+ ('ws-img8067', 'Workshop')]
 
 def contact_form(depth, subject='Website inquiry', cta='Send'):
     fs = CFG.get('formspreeId')
@@ -421,24 +440,39 @@ def build_workshops():
         f'<details{" open" if i == 0 else ""}><summary>{esc(title)}</summary><p>{esc(text)}</p></details>'
         for i, (title, text) in enumerate(WORKSHOPS)
     )
+    projects = '\n'.join(
+        f'<a href="https://darcyneal.com/creations/{slug}/">'
+        f'<img src="{rel(d)}img/workshop-archive/{slug}.jpg" loading="lazy" alt="">'
+        f'<span>{esc(title)} ↗</span></a>'
+        for slug, title in WORKSHOP_ARCHIVE
+    )
     history = ''
     for category, hosts in VENUES.items():
-        items = ''.join(f'<li>{esc(name)}</li>' for name in hosts)
+        items = ''.join(
+            f'<li><span>{esc(name)}</span><span>{esc(place)}</span></li>'
+            for name, place in hosts
+        )
         history += f'<div class="history"><h3>{esc(category)}</h3><ul>{items}</ul></div>\n'
     body = f'''<section class="split wrap feature">
   <div>
   <small>For museums, schools and hacker camps</small>
   <h1>Host an electronics workshop</h1>
-  <p>I teach workshops from one hour to a full day. I can bring kits or plan around the equipment you already have. Tell me how many people you expect and what you’d like them to make.</p><a class="button" href="../contact/">Plan a workshop</a>
+  <p>I teach workshops from one hour to a full day. I can bring kits or plan around the equipment you already have. Tell me how many people you expect and what you’d like them to make.</p><a class="button" href="../contact/">Plan a workshop</a> <a href="#archive">Workshop photos ↓</a>
   <p>Sliding scale available. Past groups have ranged from a classroom to 100 people at camp.</p></div>
   <div class="photo">{img('ws-toorcamp', 'Outdoor electronics workshop at ToorCamp', d, lazy=False)}</div>
 </section>
 <section class="narrow wrap feature">
   <h2>What would you like to make?</h2>{topics}
   <p><a href="../contact/">Ask about a date →</a></p>
-  <h2 style="margin-top:1.5em">Past hosts and events</h2>{history}
-  <details><summary>Workshop photos</summary>{gallery(WS_GALLERY, d)}</details>
-  <p><a href="https://darcyneal.com/workshops/">Workshop archive ↗</a></p>
+</section>
+<section class="wrap feature" id="archive">
+  <h2>Workshop archive</h2>
+  <div class="workshop-grid">{projects}</div>
+  <details><summary>More photos from workshops</summary>{gallery(WS_GALLERY, d)}</details>
+  <p><a href="https://darcyneal.com/workshops/">Browse the archive on darcyneal.com ↗</a></p>
+</section>
+<section class="wrap feature" id="hosts">
+  <h2>Past hosts and events</h2>{history}
   <h3>Support the workshops</h3>
   <p>Contributions help cover parts for the next group. <a href="{esc(CFG["kofi"])}">Contribute on Ko-fi</a></p>
 </section>'''
