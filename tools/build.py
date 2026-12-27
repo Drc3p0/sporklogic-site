@@ -210,13 +210,13 @@ def contact_form(depth, subject='Website inquiry', cta='Send'):
   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="gotcha">
   <button class="button" type="submit">{cta}</button>
 </form>'''
-    em = CFG.get('email')
-    return f'<p><a class="button" href="mailto:{esc(em)}?subject={esc(subject)}">Email {esc(em)}</a></p>' if em else '<p><a class="button" href="https://darcyneal.com/contact/">Contact me at darcyneal.com ↗</a></p>'
+    em = esc(CFG['email'])
+    return f'<p><a class="button" href="mailto:{em}">Email {em}</a></p>'
 
 def store_rows():
     return '\n'.join(
         f'<div class="seller"><a href="{esc(st["url"])}">{esc(st["name"])} ↗</a>'
-        f'<span>{esc(st["region"])}</span></div>'
+        f'<span>{esc(st["region"])}</span><p>{esc(st["blurb"])}</p></div>'
         for st in CFG['stores'] if st.get('kit', True)
     )
 
@@ -291,19 +291,21 @@ def build_emf():
 </section>
 <section class="wrap feature">
   <h2>Already have a kit?</h2>
-  <p>Start with the illustrated assembly guide. Once your badge is working, plug in headphones and try a laptop charger. Turn the badge slowly in your hand. Can you find an angle where the hum almost disappears?</p>
+  <p>Start with the illustrated assembly guide. Once your badge is working, plug in your headphones and listen to something plugged in close by. Point the badge at different parts of the electronics. Can you find where the loudest sound sources are?</p>
   <nav class="actions"><a href="../emf-explorer/assembly-guide/">Assembly guide</a><a href="../emf-explorer/frequency-monitor/">Frequency monitor</a><a href="../emf-explorer/zine/">Zine</a></nav>
   <p>For more about the project, visit <a href="{esc(CFG["emf_site"])}">emfexplorer.space ↗</a>.</p>
 </section>
 <section class="split wrap feature">
   <div>
   <h2>The drawing is part of the circuit board.</h2>
-  <p>I drew the artwork in layers, then used Gingerbread to bring those shapes into KiCad. The copper and solder mask form the image you see when the lights come on.</p>
+  <p>I drew the artwork in layers and brought them into KiCad. The copper, silkscreen and solder mask form the image you see when the lights come on.</p>
   <p>A coil picks up changing magnetic fields. The circuit amplifies the tiny voltage from the coil so you can hear it through headphones.</p><a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/">Read my EMF Explorer article in Make: ↗</a></div>
   <div class="photo fit">{img('badge-illuminated', 'Green light shining through the artwork', d, lazy=True)}</div>
 </section>
 <section class="wrap feature" id="buy">
-  <h2>Where to buy the kit</h2>{store_rows()}
+  <h2>Where to buy the kit</h2>
+  {store_rows()}
+  <p>Questions about local pickup? <a href="mailto:{esc(CFG['email'])}">{esc(CFG['email'])}</a></p>
   <h3>Just need a board?</h3>Order the <a href="{esc(board_url)}">V1 board from OSH Park</a> and source your own parts. Or download the <a href="{esc(files_url)}">KiCad files</a> (CC BY-NC-SA 4.0).
 </section>
 <section class="wrap feature" id="sounds">

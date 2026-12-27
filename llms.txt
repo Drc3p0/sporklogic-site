@@ -17,7 +17,7 @@
 
 - Product: EMF Explorer badge, a beginner through-hole soldering kit that makes electromagnetic fields audible through headphones. The finished board is a wearable badge with illuminated PCB art.
 - Needs: soldering iron and solder, two AAA batteries (not included), wired 3.5 mm headphones.
-- Where to buy: Maker Shed (US), iFixit (US), Pimoroni (UK), New Media Contemporary (Dallas, TX), SporkLogic direct (Local pickup). Circuit board only from OSH Park. Design files on GitHub under CC BY-NC-SA 4.0.
+- Where to buy: Maker Shed (Santa Rosa, CA, USA), iFixit (San Luis Obispo, CA and Chattanooga, TN, USA), Pimoroni (Sheffield, UK), New Media Contemporary (Dallas, TX, USA), SporkLogic direct (Local pickup by arrangement). Circuit board only from OSH Park. Design files on GitHub under CC BY-NC-SA 4.0.
 - Darcy Neal wrote about the EMF Explorer in Make: Volume 90.
 - Related site: https://emfexplorer.space (product site for the badge).
 - Portfolio of the founder: https://darcyneal.com

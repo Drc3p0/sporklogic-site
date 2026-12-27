@@ -35,7 +35,7 @@ All 43 image slots and the soldering comic PDF are present (restored from the He
 
 ## Contact forms
 
-Contact links to Darcy’s portfolio contact page by default. To use a direct email link or the built-in form instead, set `email` or `formspreeId` in `content/site.json` and rebuild. The form takes priority.
+Contact opens an email to hello@sporklogic.com. Update `email` in `content/site.json` and rebuild to change the address. A configured `formspreeId` takes priority on the contact page.
 
 ## Deploying
 

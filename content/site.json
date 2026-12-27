@@ -9,41 +9,41 @@
   "sound_video": "gYrNhlrcNV4",
   "assembly_video": "RpOQVFWgqNM",
   "alt_guide_url": "https://docs.google.com/document/d/e/2PACX-1vR_fo_3F7tiXv0HrSawu8dh1HcMzmc6Xn3Dhno6ykJKzl8ml094MviTTnMJymw66YqikvW99SePmipq/pub",
-  "email": "",
+  "email": "hello@sporklogic.com",
   "formspreeId": "",
   "stores": [
     {
       "name": "Maker Shed",
-      "region": "US",
-      "blurb": "Soldering kit.",
+      "region": "Santa Rosa, CA, USA",
+      "blurb": "Ships within the US and to select countries. Check the country list at checkout.",
       "url": "https://www.makershed.com/products/emf",
       "cta": "Shop now"
     },
     {
       "name": "iFixit",
-      "region": "US",
-      "blurb": "Soldering kit.",
+      "region": "San Luis Obispo, CA and Chattanooga, TN, USA",
+      "blurb": "Ships from US warehouses to all 50 states, US territories and select international destinations.",
       "url": "https://www.ifixit.com/products/emf-explorer-kit",
       "cta": "Shop now"
     },
     {
       "name": "Pimoroni",
-      "region": "UK",
-      "blurb": "Soldering kit.",
+      "region": "Sheffield, UK",
+      "blurb": "Ships within the UK and internationally. Delivery options vary by destination.",
       "url": "https://shop.pimoroni.com/products/emf-explorer-badge",
       "cta": "Shop now"
     },
     {
       "name": "New Media Contemporary",
-      "region": "Dallas, TX",
-      "blurb": "Soldering kit, online or at the gallery.",
+      "region": "Dallas, TX, USA",
+      "blurb": "Buy online or visit the gallery at 830 Exposition Ave, Suite 102. Check availability before visiting.",
       "url": "https://www.newmediacontemporary.com/store/p/spork-logic-emf-explorer-badge-soldering-kit-diy-kit",
       "cta": "Shop now"
     },
     {
       "name": "SporkLogic direct",
-      "region": "Local pickup",
-      "blurb": "Order direct for local pickup from SporkLogic.",
+      "region": "Local pickup by arrangement",
+      "blurb": "Order directly through Ko-fi. Email me before ordering to confirm where and when we can meet.",
       "url": "https://ko-fi.com/s/437e353366",
       "cta": "Order"
     },
