@@ -38,7 +38,7 @@ LOGO_SVG = '''<svg class="wordmark" viewBox="0 0 220 40" aria-hidden="true"><tex
 def nav(depth, active):
     r = rel(depth)
     logo = A.get('logo')
-    brand = f'<img src="{r}{logo["thumb"]}" alt="" width="72" height="72">' if logo else LOGO_SVG
+    brand = f'<img src="{r}{logo["thumb"]}" alt="" width="72" height="72"><span class="brand-text">SporkLogic</span>' if logo else LOGO_SVG
     links = [('emf-explorer/', 'EMF Explorer', 'emf'), ('workshops/', 'Workshops', 'workshops'), ('about/', 'About', 'about'), ('contact/', 'Contact', 'contact')]
     lis = ''.join(f'<li><a href="{r}{h}"{" aria-current=page" if active == k else ""}>{t}</a></li>' for h, t, k in links)
     return f'''<header class="site-header">
@@ -252,9 +252,6 @@ def build_home():
   <small>EMF Explorer  /  DIY soldering kit</small>
   <h1>Listen to the hidden world all around you.</h1>
   <p>With the EMF Explorer, you can hear the hidden frequencies emitted by the electronics all around you. Build your own badge, plug in headphones and compare the hum of a laptop charger with the buzz of a storefront neon sign.</p><a class="button" id="hear-badge" aria-controls="sound-demo" aria-expanded="false" href="https://youtu.be/{esc(CFG["sound_video"])}">▶  Hear the badge</a><a href="emf-explorer/">See the kit →</a>
-  <p>Designed by Darcy Neal · <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/">Read my Make: article</a></p></div>
-  <div class="demo-stage">
-    <div class="photo fit">{img('badge-in-hand', 'Illuminated EMF Explorer in a hand', d, lazy=False)}</div>
     <div id="sound-demo" hidden>
       <div class="video-embed" data-src="https://www.youtube-nocookie.com/embed/{esc(CFG['sound_video'])}?autoplay=1&amp;playsinline=1"></div>
       <div class="demo-links">
@@ -262,7 +259,8 @@ def build_home():
         <a href="https://youtu.be/{esc(CFG['sound_video'])}">Watch on YouTube ↗</a>
       </div>
     </div>
-  </div>
+  <p>Designed by Darcy Neal · <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/">Read my Make: article</a></p></div>
+    <div class="photo fit">{img('badge-in-hand', 'Illuminated EMF Explorer in a hand', d, lazy=False)}</div>
 </section>
 <section class="split wrap feature">
   <div>

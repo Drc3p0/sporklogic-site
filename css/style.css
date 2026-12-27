@@ -55,6 +55,7 @@ h3 { font-size: 22px; font-weight: 500; }
 /* header */
 .site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 32px; background: rgba(22,18,29,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .brand { color: var(--text); display: inline-flex; align-items: center; text-decoration: none; }
+.brand-text { margin-left: 14px; font: 300 clamp(23px, 2.4vw, 32px)/1 var(--display); letter-spacing: -.025em; }
 .brand img { width: 72px; height: 72px; object-fit: contain; mix-blend-mode: screen; }
 .wordmark { height: 30px; width: auto; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; align-items: center; }
@@ -246,5 +247,10 @@ body.lb-open { overflow: hidden; }
   .workshop-grid { grid-template-columns: 1fr; }
 }
 
-.demo-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 16px; }
-.demo-links .button { margin: 0; padding: 8px 14px; }
+.home main > .split:first-child { align-items: start; overflow-anchor: none; }
+#sound-demo { width: min(100%, 340px); margin-bottom: 20px; }
+#sound-demo:not([hidden]) { animation: show-demo .18s ease-out; }
+@keyframes show-demo { from { opacity: 0; transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { #sound-demo:not([hidden]) { animation: none; } }
+.demo-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 14px; }
+.demo-links .button { margin: 0; padding: 6px 12px; font-size: 14px; }
