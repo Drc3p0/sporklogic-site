@@ -38,7 +38,7 @@ LOGO_SVG = '''<svg class="wordmark" viewBox="0 0 220 40" aria-hidden="true"><tex
 def nav(depth, active):
     r = rel(depth)
     logo = A.get('logo')
-    brand = f'<img src="{r}{logo["thumb"]}" alt="" width="44" height="44"><span class="brand-text">SporkLogic</span>' if logo else LOGO_SVG
+    brand = f'<img src="{r}{logo["thumb"]}" alt="" width="72" height="72">' if logo else LOGO_SVG
     links = [('emf-explorer/', 'EMF Explorer', 'emf'), ('workshops/', 'Workshops', 'workshops'), ('about/', 'About', 'about'), ('contact/', 'Contact', 'contact')]
     lis = ''.join(f'<li><a href="{r}{h}"{" aria-current=page" if active == k else ""}>{t}</a></li>' for h, t, k in links)
     return f'''<header class="site-header">
@@ -107,9 +107,7 @@ def shell(depth, title, active, body, desc=None, og_key=None, extra_head='', bod
 {ogtag}
 {ldtags}
 {favtag}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="{r}fonts/Outfit.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="{r}css/style.css">
 {extra_head}
 </head>
@@ -252,10 +250,19 @@ def build_home():
     body = f'''<section class="split wrap feature">
   <div>
   <small>EMF Explorer  /  DIY soldering kit</small>
-  <h1>What does your trackpad sound like?</h1>
-  <p>Plug headphones into the EMF Explorer and hold it over your laptop. Move one finger across the trackpad. Hear that click? The little coil on the board picks up changes in the magnetic field nearby.</p><a class="button" href="https://youtu.be/{esc(CFG["sound_video"])}">▶  Hear the badge</a><a href="emf-explorer/">See the kit →</a>
+  <h1>Listen to the hidden world all around you.</h1>
+  <p>From the charger next to your bed to the neon sign down the street, everyday electronics give off signals you can’t normally hear. Build your own EMF Explorer, plug in headphones and listen to how the sound changes as you move.</p><a class="button" id="hear-badge" aria-controls="sound-demo" aria-expanded="false" href="https://youtu.be/{esc(CFG["sound_video"])}">▶  Hear the badge</a><a href="emf-explorer/">See the kit →</a>
   <p>Designed by Darcy Neal · <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/">Read my Make: article</a></p></div>
-  <div class="photo fit">{img('badge-in-hand', 'Illuminated EMF Explorer in a hand', d, lazy=False)}</div>
+  <div class="demo-stage">
+    <div class="photo fit">{img('badge-in-hand', 'Illuminated EMF Explorer in a hand', d, lazy=False)}</div>
+    <div id="sound-demo" hidden>
+      <div class="video-embed" data-src="https://www.youtube-nocookie.com/embed/{esc(CFG['sound_video'])}?autoplay=1&amp;playsinline=1"></div>
+      <div class="demo-links">
+        <button type="button" class="button ghost">Close video</button>
+        <a href="https://youtu.be/{esc(CFG['sound_video'])}">Watch on YouTube ↗</a>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="split wrap feature">
   <div>
@@ -278,7 +285,7 @@ def build_emf():
   <div>
   <small>Through-hole soldering kit · Ages 14+</small>
   <h1>EMF Explorer</h1>
-  <p>The EMF Explorer is a wearable soldering kit that lets you hear changing magnetic fields around everyday electronics. Try a laptop charger, a dimmer switch or a glowing sign. Move the board a few inches and listen for the difference.</p><a class="button" href="#buy">Find a kit</a><a href="https://youtu.be/{esc(CFG["sound_video"])}">▶ Sound examples</a>
+  <p>The EMF Explorer is a wearable soldering kit that lets you hear changing magnetic fields around everyday electronics. Try a laptop charger, a dimmer switch or a glowing sign. Move the board a few inches and listen for the difference.</p><a class="button" href="#buy">Find a kit</a><a href="#sounds">▶ Sound examples</a>
   <p>Beginner friendly. You’ll need a soldering iron, solder, wire cutters and headphones with a 3.5 mm plug. The badge runs on two AAA batteries (sold separately).</p></div>
   <div class="photo fit">{img('badge-floral', 'Two sides of the badge shown outdoors', d, lazy=False)}</div>
 </section>
@@ -299,7 +306,7 @@ def build_emf():
   <h2>Where to buy the kit</h2>{store_rows()}
   <h3>Just need a board?</h3>Order the <a href="{esc(board_url)}">V1 board from OSH Park</a> and source your own parts. Or download the <a href="{esc(files_url)}">KiCad files</a> (CC BY-NC-SA 4.0).
 </section>
-<section class="wrap feature">
+<section class="wrap feature" id="sounds">
   <h2>Listen to the badge</h2>
 
   <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/{esc(CFG['sound_video'])}" title="EMF Explorer sound examples" loading="lazy" allowfullscreen></iframe></div>

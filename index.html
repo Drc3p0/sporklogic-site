@@ -17,15 +17,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://sporklogic.com/#org", "name": "SporkLogic", "url": "https://sporklogic.com/", "description": "DIY electronics kits and workshops by Darcy Neal. Build an EMF Explorer, listen to everyday electronics or host a workshop.", "founder": {"@type": "Person", "name": "Darcy Neal", "url": "https://darcyneal.com"}, "sameAs": ["https://github.com/drc3p0/emf-explorer-badge", "https://hachyderm.io/@drc3p0", "https://instagram.com/drc3p0", "https://ko-fi.com/sporklogic", "https://emfexplorer.space"], "logo": "https://sporklogic.com/img/logo-full.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "SporkLogic", "url": "https://sporklogic.com/", "publisher": {"@id": "https://sporklogic.com/#org"}}</script>
 <link rel="icon" href="img/favicon-thumb.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Outfit.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 
 </head>
 <body class="home">
 <header class="site-header">
-  <a class="brand" href="./" aria-label="SporkLogic home"><img src="img/logo-thumb.png" alt="" width="44" height="44"><span class="brand-text">SporkLogic</span></a>
+  <a class="brand" href="./" aria-label="SporkLogic home"><img src="img/logo-thumb.png" alt="" width="72" height="72"></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr">Menu</span></button>
   <nav id="site-nav" class="site-nav"><ul><li><a href="emf-explorer/">EMF Explorer</a></li><li><a href="workshops/">Workshops</a></li><li><a href="about/">About</a></li><li><a href="contact/">Contact</a></li><li class="buy"><a href="emf-explorer/#buy">Find a kit</a></li></ul></nav>
 </header>
@@ -33,10 +31,19 @@
 <section class="split wrap feature">
   <div>
   <small>EMF Explorer  /  DIY soldering kit</small>
-  <h1>What does your trackpad sound like?</h1>
-  <p>Plug headphones into the EMF Explorer and hold it over your laptop. Move one finger across the trackpad. Hear that click? The little coil on the board picks up changes in the magnetic field nearby.</p><a class="button" href="https://youtu.be/gYrNhlrcNV4">▶  Hear the badge</a><a href="emf-explorer/">See the kit →</a>
+  <h1>Listen to the hidden world all around you.</h1>
+  <p>From the charger next to your bed to the neon sign down the street, everyday electronics give off signals you can’t normally hear. Build your own EMF Explorer, plug in headphones and listen to how the sound changes as you move.</p><a class="button" id="hear-badge" aria-controls="sound-demo" aria-expanded="false" href="https://youtu.be/gYrNhlrcNV4">▶  Hear the badge</a><a href="emf-explorer/">See the kit →</a>
   <p>Designed by Darcy Neal · <a href="https://makezine.com/projects/electromagnetic-symphony-explore-the-emf-universe/">Read my Make: article</a></p></div>
-  <div class="photo fit"><img class="" src="img/badge-in-hand-full.jpg" alt="Illuminated EMF Explorer in a hand" width="1436" height="1914"></div>
+  <div class="demo-stage">
+    <div class="photo fit"><img class="" src="img/badge-in-hand-full.jpg" alt="Illuminated EMF Explorer in a hand" width="1436" height="1914"></div>
+    <div id="sound-demo" hidden>
+      <div class="video-embed" data-src="https://www.youtube-nocookie.com/embed/gYrNhlrcNV4?autoplay=1&amp;playsinline=1"></div>
+      <div class="demo-links">
+        <button type="button" class="button ghost">Close video</button>
+        <a href="https://youtu.be/gYrNhlrcNV4">Watch on YouTube ↗</a>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="split wrap feature">
   <div>

@@ -1,5 +1,40 @@
 (function () {
   'use strict';
+  // Load the external player only after a visitor asks to hear the badge.
+  const trigger = document.getElementById('hear-badge');
+  const demo = document.getElementById('sound-demo');
+  if (trigger && demo) {
+    const photo = demo.parentElement.querySelector('.photo');
+    const slot = demo.querySelector('.video-embed');
+    const close = demo.querySelector('button');
+    function hideDemo() {
+      slot.replaceChildren();
+      demo.hidden = true;
+      photo.hidden = false;
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus();
+    }
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      if (!demo.hidden) return hideDemo();
+      const player = document.createElement('iframe');
+      player.title = 'EMF Explorer sound examples';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.src = slot.dataset.src;
+      photo.hidden = true;
+      demo.hidden = false;
+      slot.appendChild(player);
+      trigger.setAttribute('aria-expanded', 'true');
+      close.focus({preventScroll: true});
+      demo.scrollIntoView({block: 'nearest'});
+    });
+    close.addEventListener('click', hideDemo);
+    document.addEventListener('keydown', event => {
+      if (!demo.hidden && event.key === 'Escape') hideDemo();
+    });
+  }
+
   // Mobile menu
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('site-nav');

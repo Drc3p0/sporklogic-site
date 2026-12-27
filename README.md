@@ -27,7 +27,7 @@ All links are relative, so the site works at `https://sporklogic.com/` and under
 
 ## Design
 
-Dark base kept from the old Storefront theme, warmed toward solder-mask purple. Display type Syne, text Albert Sans (Google Fonts). Copper-gold for actions, a phosphor blue for the signal visual. The homepage pairs a badge photo with a sound demonstration link. The portfolio posts that used to be duplicated here now point to darcyneal.com; the 12-lesson course was left out of this pass.
+Dark base kept from the old Storefront theme, warmed toward solder-mask purple. Outfit variable type is served locally from `fonts/` under the SIL Open Font License. Copper-gold for actions, a phosphor blue for the signal visual. The homepage pairs a badge photo with a sound demonstration link. The portfolio posts that used to be duplicated here now point to darcyneal.com; the 12-lesson course was left out of this pass.
 
 ## Photos
 
